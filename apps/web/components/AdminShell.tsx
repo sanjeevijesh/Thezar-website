@@ -31,7 +31,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Globe,
-  Sparkles,
+  BookOpen,
   ImagePlus,
   Search,
   ExternalLink,
@@ -69,7 +69,7 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/admin/cms/homepage', label: 'Homepage Manager', icon: LayoutTemplate, superOnly: true },
       { href: '/admin/cms/hero-banners', label: 'Hero Banners', icon: ImagePlus, superOnly: true },
-      { href: '/admin/cms/about', label: 'About Us CMS', icon: Sparkles, superOnly: true },
+      { href: '/admin/cms/about', label: 'About Us CMS', icon: BookOpen, superOnly: true },
       { href: '/admin/cms/gallery', label: 'Gallery CMS', icon: ImageIcon, superOnly: true },
       { href: '/admin/cms', label: 'All Pages & Versions', icon: Globe, superOnly: true },
       { href: '/admin/cms/navigation', label: 'Header & Menus', icon: MenuSquare, superOnly: true },

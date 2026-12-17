@@ -5,13 +5,9 @@ import Link from 'next/link';
 import {
   MapPin,
   ArrowRight,
-  Calendar,
   Plus,
   Minus,
   RotateCcw,
-  Compass,
-  Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
 import { TAMIL_NADU_MAP_DISTRICTS, type DistrictMapData } from './tamilNaduMapData';
 import type { District, ThezarEvent } from '@/lib/types';
@@ -27,8 +23,28 @@ interface EnrichedMapDistrict extends DistrictMapData {
   tamilTitle: string;
   headquartersLabel: string;
   descriptionText: string;
+  heroImage: string;
   districtEvents: ThezarEvent[];
 }
+
+const DISTRICT_FALLBACK_PHOTOS: Record<string, string> = {
+  thoothukudi: '/images/cake-thiruvila/hero-cake.jpg',
+  tirunelveli: '/images/events/wib-2026/wib-meetup-2026-banner.jpg',
+  chennai: '/images/categories/cultural-events.jpg',
+  coimbatore: '/images/events/wib-2026/founders-table-discussion.jpg',
+  madurai: '/images/events/wib-2026/interactive-forum-session.jpg',
+  ariyalur: '/images/districts/ariyalur.jpg',
+  chengalpattu: '/images/districts/chengalpattu.jpg',
+  cuddalore: '/images/districts/cuddalore.jpg',
+  dharmapuri: '/images/districts/dharmapuri.jpg',
+};
+
+const ZONE_EDITORIAL_FALLBACK: Record<DistrictMapData['zone'], string> = {
+  South: '/images/events/wib-2026/community-cake-celebration.jpg',
+  North: '/images/events/wib-2026/engaged-audience-session.jpg',
+  West: '/images/events/wib-2026/networking-circle-candid.jpg',
+  Central: '/images/events/wib-2026/dual-achievers-stage.jpg',
+};
 
 export function TamilNaduInteractiveMap({
   districts = [],
@@ -50,6 +66,17 @@ export function TamilNaduInteractiveMap({
               (e.districtId === dbMatch.id || e.districtIds?.includes(dbMatch.id))
           )
         : [];
+      const firstEventImg = distEvents[0]?.coverImageUrl || distEvents[0]?.thumbnailUrl;
+      const customBanner =
+        dbMatch?.bannerUrl && dbMatch.bannerUrl !== '/districts-hero.jpg'
+          ? dbMatch.bannerUrl
+          : undefined;
+      const heroImage =
+        firstEventImg ||
+        DISTRICT_FALLBACK_PHOTOS[m.slug.toLowerCase()] ||
+        customBanner ||
+        ZONE_EDITORIAL_FALLBACK[m.zone];
+
       return {
         ...m,
         dbDistrict: dbMatch,
@@ -58,7 +85,8 @@ export function TamilNaduInteractiveMap({
         headquartersLabel: dbMatch?.headquarters || m.headquarters,
         descriptionText:
           dbMatch?.description ||
-          `${m.zone} Zone THEZAR chapter supporting festivals, community gatherings, workshops, and regional talent showcases.`,
+          `Local creators, communities, and hosts across ${m.name} come together here for THEZAR festivals, workshops, and showcases.`,
+        heroImage,
         districtEvents: distEvents,
       };
     });
@@ -87,8 +115,8 @@ export function TamilNaduInteractiveMap({
     [enrichedDistricts, selectedZone]
   );
 
-  const activeEventDistrictCount = useMemo(
-    () => enrichedDistricts.filter((d) => d.districtEvents.length > 0).length,
+  const activeHubs = useMemo(
+    () => enrichedDistricts.filter((d) => d.districtEvents.length > 0),
     [enrichedDistricts]
   );
 
@@ -110,25 +138,19 @@ export function TamilNaduInteractiveMap({
 
   return (
     <div className="w-full space-y-6">
-      {/* Zone Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-[12px] bg-[#FAFAFA] border border-[#E2E8F0]">
-        <div className="flex items-center gap-2">
-          <Compass className="w-4 h-4 text-[#805A12]" />
-          <span className="text-xs font-heading font-bold uppercase tracking-[0.14em] text-[#171717]">
-            Tamil Nadu Zones
-          </span>
-          <span className="hidden sm:inline-block text-xs text-[#64748B]">
-            · Hover any district on the map to preview details
-          </span>
-        </div>
+      {/* Subtle Zone Filter Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
+        <p className="text-xs font-medium text-[#64748B]">
+          Hover or select any district across Tamil Nadu to see what is happening there.
+        </p>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {[
-            { id: 'ALL', label: 'All 38 Districts' },
-            { id: 'South', label: 'South (10)' },
-            { id: 'North', label: 'North (9)' },
-            { id: 'West', label: 'West (8)' },
-            { id: 'Central', label: 'Central (11)' },
+            { id: 'ALL', label: 'All Districts' },
+            { id: 'South', label: 'South' },
+            { id: 'North', label: 'North' },
+            { id: 'West', label: 'West' },
+            { id: 'Central', label: 'Central' },
           ].map((z) => {
             const active = selectedZone === z.id;
             return (
@@ -136,10 +158,10 @@ export function TamilNaduInteractiveMap({
                 key={z.id}
                 type="button"
                 onClick={() => setSelectedZone(z.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#292929] text-white shadow-xs'
-                    : 'bg-white text-[#64748B] border border-[#E2E8F0] hover:border-[#E9B44C] hover:text-[#171717]'
+                    ? 'bg-[#292929] text-white'
+                    : 'bg-[#FAFAFA] text-[#64748B] border border-[#E2E8F0] hover:border-[#292929] hover:text-[#171717]'
                 }`}
               >
                 {z.label}
@@ -149,43 +171,39 @@ export function TamilNaduInteractiveMap({
         </div>
       </div>
 
-      {/* Interactive Map + Active District Details */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-        {/* Left: Vector Tamil Nadu Map with Floating Hover Tooltip Card */}
-        <div className="lg:col-span-7 relative rounded-[16px] bg-[#FAFAFA] border border-[#E2E8F0] p-4 sm:p-6 overflow-hidden select-none flex flex-col justify-between min-h-[500px] sm:min-h-[580px]">
-          {/* Subtle Top Bar Inside Map */}
+      {/* Map + Clean Editorial District Story */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left: Interactive Vector Tamil Nadu Map */}
+        <div className="lg:col-span-7 relative rounded-[16px] bg-[#FAFAFA] border border-[#E2E8F0] p-4 sm:p-6 overflow-hidden select-none flex flex-col justify-between min-h-[480px] sm:min-h-[560px]">
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#4F8A6E]" />
-              <span className="font-semibold text-[#171717]">{activePanelDistrict.name}</span>
-              <span className="text-[#64748B]">{activePanelDistrict.zone} Zone</span>
-            </div>
+            <span className="text-xs font-semibold text-[#171717] bg-white px-3 py-1.5 rounded-full border border-[#E2E8F0]">
+              {activePanelDistrict.name} · {activePanelDistrict.zone} Zone
+            </span>
 
-            <div className="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-[11px] font-medium text-[#64748B]">
+            <div className="hidden sm:flex items-center gap-4 text-[11px] font-medium text-[#64748B] bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#4F8A6E]" />
-                <span>Live Events</span>
+                <span>Upcoming Events</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D8E5DD] border border-[#9EB8AA]" />
-                <span>Active Chapter</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#CFE0D6]" />
+                <span>Regional Chapter</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#E9B44C]" />
-                <span>Hover / Focus</span>
+                <span>Focused</span>
               </span>
             </div>
           </div>
 
-          {/* Map Canvas */}
           <div className="relative flex-1 flex items-center justify-center my-2">
             <div
-              className="relative w-full max-w-[490px] transition-transform duration-300 ease-out origin-center"
+              className="relative w-full max-w-[480px] transition-transform duration-300 ease-out origin-center"
               style={{ transform: `scale(${zoomLevel})` }}
             >
               <svg
                 viewBox="0 0 580 720"
-                className="w-full h-auto max-h-[560px]"
+                className="w-full h-auto max-h-[540px]"
                 role="img"
                 aria-label="Interactive map of Tamil Nadu districts"
               >
@@ -237,7 +255,6 @@ export function TamilNaduInteractiveMap({
                   })}
                 </g>
 
-                {/* District Pin Indicators */}
                 <g className="pointer-events-none">
                   {filteredDistricts.map((dist) => {
                     const isHovered = hoveredSlug === dist.slug;
@@ -268,23 +285,18 @@ export function TamilNaduInteractiveMap({
                 </g>
               </svg>
 
-              {/* Floating Hover Details Popover directly on hovered district */}
+              {/* Floating Hover Details Popover directly over hovered district */}
               {hoveredDistrict && (
                 <div
                   className="hidden sm:block absolute z-30 w-64 rounded-[12px] bg-white border border-[#E2E8F0] shadow-[0_14px_34px_rgba(23,23,23,0.16)] p-3.5 pointer-events-none transition-all duration-150"
                   style={getHoverCardPosition(hoveredDistrict)}
                 >
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#F1F5F9]">
-                    <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-[5px] bg-[#292929] text-white font-mono text-[10px] font-bold">
-                        {hoveredDistrict.districtCode}
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#805A12]">
-                        {hoveredDistrict.zone} Zone
-                      </span>
-                    </div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#805A12]">
+                      {hoveredDistrict.districtCode} · {hoveredDistrict.zone} Zone
+                    </span>
                     {hoveredDistrict.districtEvents.length > 0 && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#FCF1D9] text-[#805A12] text-[10px] font-bold">
+                      <span className="text-[11px] font-semibold text-[#4F8A6E]">
                         {hoveredDistrict.districtEvents.length} Event{hoveredDistrict.districtEvents.length > 1 ? 's' : ''}
                       </span>
                     )}
@@ -304,7 +316,7 @@ export function TamilNaduInteractiveMap({
                         {hoveredDistrict.districtEvents.slice(0, 2).map((evt) => (
                           <div
                             key={evt.id}
-                            className="flex items-center justify-between text-[11px] px-2 py-1 rounded-[6px] bg-[#FAFAFA] border border-[#E2E8F0]"
+                            className="flex items-center justify-between text-[11px] pt-1 border-t border-[#F8FAFC]"
                           >
                             <span className="font-semibold text-[#171717] truncate pr-2">
                               {evt.name}
@@ -317,23 +329,17 @@ export function TamilNaduInteractiveMap({
                       </div>
                     ) : (
                       <p className="text-[11px] text-[#64748B] pt-1 leading-snug line-clamp-2">
-                        Active regional chapter open for upcoming events &amp; showcases.
+                        Active regional chapter · Click to view details.
                       </p>
                     )}
-
-                    <p className="text-[10px] font-semibold text-[#805A12] pt-1 flex items-center gap-1">
-                      <span>Click district to explore</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </p>
                   </div>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Bottom Controls Bar */}
           <div className="relative z-20 flex items-center justify-between gap-3 pt-2">
-            <div className="inline-flex items-center gap-1 bg-white border border-[#E2E8F0] rounded-[10px] p-1 shadow-xs">
+            <div className="inline-flex items-center gap-1 bg-white border border-[#E2E8F0] rounded-[10px] p-1">
               <button
                 type="button"
                 onClick={handleZoomIn}
@@ -363,126 +369,137 @@ export function TamilNaduInteractiveMap({
               </button>
             </div>
 
-            <span className="text-[11px] text-[#64748B] font-medium">
-              Hover or tap any of the 38 Tamil Nadu districts
+            <span className="text-[11px] text-[#64748B]">
+              Hover or tap any district
             </span>
           </div>
         </div>
 
-        {/* Right: Selected / Hovered District Details Card */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-          <div className="flex-1 rounded-[16px] bg-[#292929] text-white p-6 sm:p-7 border border-[#292929] shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col justify-between space-y-6">
-            <div className="space-y-5">
-              {/* Top Meta Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-[6px] bg-[#E9B44C] text-[#171717] font-mono text-xs font-bold">
-                    {activePanelDistrict.districtCode}
-                  </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E2E8F0]">
-                    {activePanelDistrict.zone} Zone Chapter
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#FCF1D9]">
-                  <Sparkles className="w-3 h-3 text-[#E9B44C]" />
-                  <span>
-                    {activePanelDistrict.districtEvents.length > 0
-                      ? `${activePanelDistrict.districtEvents.length} Active Event${activePanelDistrict.districtEvents.length > 1 ? 's' : ''}`
-                      : 'Active Chapter'}
-                  </span>
-                </span>
-              </div>
-
-              {/* District Title */}
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E9B44C]">
-                  District Overview
-                </p>
-                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-tight">
-                  {activePanelDistrict.name}
-                </h3>
-                <p className="font-tamil text-sm text-[#CBD5E1]">
-                  {activePanelDistrict.tamilTitle}
-                </p>
-              </div>
-
-              {/* Description & HQ */}
-              <div className="space-y-3 rounded-[12px] bg-white/5 border border-white/10 p-4 text-xs sm:text-sm text-[#E2E8F0]">
-                <p className="leading-relaxed text-[#CBD5E1]">
-                  {activePanelDistrict.descriptionText}
-                </p>
-                <div className="pt-2 border-t border-white/10 flex items-center gap-2 text-xs text-white">
-                  <MapPin className="w-4 h-4 text-[#E9B44C] shrink-0" />
-                  <span>
-                    District HQ: <strong>{activePanelDistrict.headquartersLabel}, Tamil Nadu</strong>
-                  </span>
-                </div>
-              </div>
-
-              {/* Events in This District */}
-              <div className="space-y-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#CBD5E1]">
-                  Events in {activePanelDistrict.name}
-                </p>
-
-                {activePanelDistrict.districtEvents.length > 0 ? (
-                  <div className="space-y-2">
-                    {activePanelDistrict.districtEvents.slice(0, 3).map((evt) => (
-                      <Link
-                        key={evt.id}
-                        href={`/events/${evt.slug}`}
-                        className="flex items-center justify-between gap-3 p-3 rounded-[10px] bg-white/10 hover:bg-white/15 border border-white/10 transition-colors group"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-white truncate group-hover:text-[#E9B44C] transition-colors">
-                            {evt.name}
-                          </p>
-                          <p className="text-[11px] text-[#CBD5E1] flex items-center gap-1.5 mt-0.5">
-                            <Calendar className="w-3 h-3 text-[#E9B44C]" />
-                            <span>{evt.venueName || `${activePanelDistrict.name}, Tamil Nadu`}</span>
-                          </p>
-                        </div>
-                        <span className="text-xs font-semibold text-[#E9B44C] shrink-0">
-                          {evt.isFree ? 'Free' : `₹${Math.round(evt.registrationFeePaise / 100)}`}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10 text-xs text-[#CBD5E1] leading-relaxed">
-                    New festivals, competitions, and meetups for {activePanelDistrict.name} are coordinated through this district chapter. Check all active Tamil Nadu events or enquire to host here.
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
-              <Link
-                href={`/districts/${activePanelDistrict.slug}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[#E9B44C] hover:bg-[#D9A339] text-[#171717] text-xs sm:text-sm font-semibold transition-colors"
-              >
-                <span>Explore {activePanelDistrict.name}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/events"
-                className="inline-flex items-center justify-center px-4 py-3 rounded-[8px] bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
-              >
-                All Events
-              </Link>
-            </div>
+        {/* Right: Warm Human Editorial District Spotlight */}
+        <div className="lg:col-span-5 flex flex-col justify-between space-y-6 py-1">
+          {/* Clean Photograph Header */}
+          <div className="relative aspect-[16/9] rounded-[14px] overflow-hidden border border-[#E2E8F0] bg-[#FAFAFA]">
+            <img
+              src={activePanelDistrict.heroImage}
+              alt={`${activePanelDistrict.name} events and culture`}
+              className="w-full h-full object-cover transition-transform duration-500"
+            />
           </div>
 
-          {/* Summary Bar */}
-          <div className="p-4 rounded-[12px] bg-[#FAFAFA] border border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
-            <div className="flex items-center gap-2 text-[#171717] font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-[#4F8A6E]" />
-              <span>All 38 Tamil Nadu Districts Connected</span>
+          {/* Editorial Title & Description */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#805A12]">
+              <span>{activePanelDistrict.zone} Tamil Nadu</span>
+              <span className="text-[#CBD5E1]">•</span>
+              <span>HQ: {activePanelDistrict.headquartersLabel}</span>
             </div>
-            <span className="font-mono text-[11px]">
-              {activeEventDistrictCount} Active Event Hubs
-            </span>
+
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight leading-none">
+                {activePanelDistrict.name}
+              </h3>
+              <span className="font-tamil text-base text-[#64748B]">
+                {activePanelDistrict.tamilTitle}
+              </span>
+            </div>
+
+            <div className="w-12 h-[2px] bg-[#E9B44C]" />
+
+            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+              {activePanelDistrict.descriptionText}
+            </p>
+          </div>
+
+          {/* Clean Events List (Hairline Editorial Rows) */}
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-[#171717]">
+              <span>
+                {activePanelDistrict.districtEvents.length > 0
+                  ? `Upcoming in ${activePanelDistrict.name}`
+                  : 'Districts Hosting Events Now'}
+              </span>
+              {activePanelDistrict.districtEvents.length > 0 && (
+                <span className="text-[#64748B] font-normal normal-case tracking-normal">
+                  {activePanelDistrict.districtEvents.length} scheduled
+                </span>
+              )}
+            </div>
+
+            {activePanelDistrict.districtEvents.length > 0 ? (
+              <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
+                {activePanelDistrict.districtEvents.slice(0, 3).map((evt) => (
+                  <Link
+                    key={evt.id}
+                    href={`/events/${evt.slug}`}
+                    className="group flex items-center justify-between gap-3.5 py-3 hover:bg-[#FAFAFA] -mx-2 px-2 rounded-[8px] transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={evt.thumbnailUrl || evt.coverImageUrl || '/images/cake-thiruvila/hero-cake.jpg'}
+                        alt={evt.name}
+                        className="w-12 h-10 rounded-[6px] object-cover border border-[#E2E8F0] shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#171717] group-hover:text-[#805A12] truncate transition-colors">
+                          {evt.name}
+                        </p>
+                        <p className="text-xs text-[#64748B] flex items-center gap-1 truncate mt-0.5">
+                          <MapPin className="w-3 h-3 text-[#805A12] shrink-0" />
+                          <span className="truncate">
+                            {evt.venueName || `${activePanelDistrict.name}, Tamil Nadu`}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-xs font-semibold text-[#171717]">
+                        {evt.isFree ? 'Free' : `₹${Math.round(evt.registrationFeePaise / 100)}`}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#805A12] group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-3 pt-1 border-t border-[#E2E8F0]">
+                <p className="text-xs text-[#64748B] leading-relaxed pt-2">
+                  No scheduled events announced for {activePanelDistrict.name} this month yet. You can jump straight to districts currently welcoming registrations:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {activeHubs.map((hub) => (
+                    <button
+                      key={hub.slug}
+                      type="button"
+                      onClick={() => setSelectedSlug(hub.slug)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAFAFA] hover:bg-[#FCF1D9] border border-[#E2E8F0] hover:border-[#E9B44C] text-xs font-medium text-[#171717] transition-colors cursor-pointer"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#4F8A6E]" />
+                      <span>{hub.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Editorial Actions */}
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <Link
+              href={`/districts/${activePanelDistrict.slug}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#292929] hover:bg-[#171717] text-white text-sm font-semibold transition-colors"
+            >
+              <span>Visit {activePanelDistrict.name}</span>
+              <ArrowRight className="w-4 h-4 text-[#E9B44C]" />
+            </Link>
+
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171717] hover:text-[#805A12] transition-colors"
+            >
+              <span>Browse all events</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </div>
