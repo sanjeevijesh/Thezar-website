@@ -114,7 +114,7 @@ function PaymentCheckoutContent() {
           amount: order.amountPaise,
           currency: order.currency,
           name: 'THEZAR Events',
-          description: `${event?.name || eventName} — ${registration.registrationCode}`,
+          description: `${event?.name || eventName} (${registration.registrationCode})`,
           order_id: order.gatewayOrderId,
           prefill,
           theme: { color: '#292929' },

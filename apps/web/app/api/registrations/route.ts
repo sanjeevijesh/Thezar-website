@@ -312,7 +312,7 @@ export async function POST(req: NextRequest) {
         userId: ctx.user.id,
         eventId: targetEvent.id,
         districtId: resolvedDistrictId,
-        title: `Registration Confirmed — ${targetEvent.name}`,
+        title: `Registration Confirmed: ${targetEvent.name}`,
         message: `Your registration (${registration.registrationCode}) is confirmed. Your Digital QR Event Pass is ready in your dashboard.`,
       });
     }

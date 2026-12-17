@@ -175,7 +175,7 @@ export async function POST(req: NextRequest) {
       userId: ctx.user.id,
       eventId: order.eventId || null,
       districtId: order.districtId || null,
-      title: `Payment Received — ${event?.name || 'THEZAR Event'}`,
+      title: `Payment Received: ${event?.name || 'THEZAR Event'}`,
       message: `Payment of ₹${(order.amountPaise / 100).toFixed(2)} verified for ${reg?.registrationCode || order.receiptNumber}.`,
     });
 

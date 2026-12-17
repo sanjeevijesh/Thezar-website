@@ -117,7 +117,7 @@ export default function PaymentHistoryPage() {
           >
             <div className="flex items-center justify-between">
               <h2 className="font-heading text-lg font-bold text-[#171717]">
-                Request Refund — {requestingFor.registrationCode} (₹{(requestingFor.amountPaise / 100).toFixed(2)})
+                Request Refund: {requestingFor.registrationCode} (₹{(requestingFor.amountPaise / 100).toFixed(2)})
               </h2>
               <button
                 type="button"

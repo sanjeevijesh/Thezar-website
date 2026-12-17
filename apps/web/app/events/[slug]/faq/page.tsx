@@ -33,7 +33,7 @@ export default async function EventFaqPage({ params }: { params: Promise<{ slug:
             ]}
           />
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-            {event.name} — FAQs
+            {event.name} | FAQs
           </h1>
           <FAQAccordion items={items} />
         </div>

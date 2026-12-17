@@ -137,7 +137,7 @@ export function GalleryClientExperience({
         onOpenLightbox={handleOpenLightboxFromList}
       />
 
-      {/* 3. Featured Event Albums (Stacked Album Cards — preserved) */}
+      {/* 3. Featured Event Albums (Stacked Album Cards: preserved) */}
       {albums.length > 0 && (
         <section className="w-full bg-[#FAFAFA] py-14 sm:py-20 border-b border-[#E2E8F0]">
           <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-10">

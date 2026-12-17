@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const { page } = await db.getCmsPageWithSections('gallery', false);
   return {
-    title: page?.seoTitle || 'Gallery — Moments & Memories | THEZAR Events',
+    title: page?.seoTitle || 'Gallery: Moments & Memories | THEZAR Events',
     description:
       page?.seoDescription ||
       'Explore the THEZAR Memory Collection through our diagonal infinite photo wall and curated event photo archive.',

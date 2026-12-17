@@ -103,7 +103,7 @@ export function EventMicrositeView({
       <main id="main-content" className="flex-1 bg-white text-[#171717] pb-24 lg:pb-12">
         {isPreview && (
           <div className="bg-[#FEF3C7] border-b border-[#FDE68A] text-[#B45309] text-xs font-semibold text-center py-2 px-4">
-            ADMIN PREVIEW MODE — Status: {event.lifecycleStatus} (Not visible to public visitors until published)
+            ADMIN PREVIEW MODE · Status: {event.lifecycleStatus} (Not visible to public visitors until published)
           </div>
         )}
 

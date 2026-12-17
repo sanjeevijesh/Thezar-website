@@ -307,7 +307,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 1 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 1 — Basic Information</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 1: Basic Information</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-[#171717]">Event Title *</label>
@@ -428,7 +428,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 2 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 2 — Date &amp; Schedule ({form.timezone})</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 2: Date &amp; Schedule ({form.timezone})</h2>
                 <label className="inline-flex items-center gap-2 text-sm cursor-pointer text-[#171717]">
                   <input
                     type="checkbox"
@@ -463,7 +463,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 3 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 3 — Branding &amp; Media</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 3: Branding &amp; Media</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-[#171717]">Desktop Banner / Poster URL</label>
@@ -487,7 +487,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 4 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 4 — Registration Configuration</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 4: Registration Configuration</h2>
                 <div className="flex flex-wrap gap-6 text-sm text-[#171717]">
                   <label className="inline-flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={form.registrationEnabled} onChange={(e) => setForm({ ...form, registrationEnabled: e.target.checked })} className="accent-[#292929]" />
@@ -531,7 +531,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 5 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 5 — Ticket &amp; Pricing Configuration</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 5: Ticket &amp; Pricing Configuration</h2>
                 <label className="inline-flex items-center gap-2 text-sm cursor-pointer text-[#171717]">
                   <input type="checkbox" checked={form.isFree} onChange={(e) => setForm({ ...form, isFree: e.target.checked })} className="accent-[#292929]" />
                   <span>Free Admission Event (₹0)</span>
@@ -587,7 +587,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 6 && (
               <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 6 — Highlights &amp; SEO Metadata</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 6: Highlights &amp; SEO Metadata</h2>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-[#171717]">Event Highlights</label>
@@ -647,7 +647,7 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
 
             {step === 7 && (
               <div className="space-y-5">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 7 — Preview &amp; Publish</h2>
+                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 7: Preview &amp; Publish</h2>
                 <div className="p-4 rounded-[10px] bg-[#FAFAFA] border border-[#E2E8F0] space-y-2 text-sm text-[#171717]">
                   <p><strong>Event:</strong> {form.name} ({form.code})</p>
                   <p><strong>Dedicated Microsite URL:</strong> <code className="text-[#805A12]">/events/{form.slug}</code></p>

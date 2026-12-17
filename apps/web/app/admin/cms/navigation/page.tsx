@@ -76,8 +76,8 @@ export default function AdminNavigationCmsPage() {
 
   const locations: Array<{ key: NavigationItem['location']; title: string }> = [
     { key: 'HEADER', title: 'Top Navigation Links' },
-    { key: 'FOOTER_QUICK', title: 'Footer — Quick Links' },
-    { key: 'FOOTER_SUPPORT', title: 'Footer — Explore & Support Links' },
+    { key: 'FOOTER_QUICK', title: 'Footer: Quick Links' },
+    { key: 'FOOTER_SUPPORT', title: 'Footer: Explore & Support Links' },
   ];
 
   return (

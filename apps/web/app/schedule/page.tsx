@@ -33,7 +33,7 @@ export default async function SchedulePage() {
               className="font-heading font-bold text-[#171717] leading-tight"
               style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}
             >
-              {event ? `${event.name} — Schedule` : 'Event Schedule'}
+              {event ? `${event.name} | Schedule` : 'Event Schedule'}
             </h1>
             <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
               Plan your experience and stay informed about important event activities.

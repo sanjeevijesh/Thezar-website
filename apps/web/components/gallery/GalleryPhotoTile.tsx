@@ -34,7 +34,7 @@ export function GalleryPhotoTile({
     <>
       <img
         src={item.imageUrl}
-        alt={isDuplicateLoopItem ? '' : `${captionTitle} — ${item.eventName}`}
+        alt={isDuplicateLoopItem ? '' : `${captionTitle} | ${item.eventName}`}
         loading={priorityLoad ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}

@@ -204,7 +204,7 @@ export function CategoryExplorerShowcase({
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E9B44C]">
                     {activeTag}
                     {activeStats && activeStats.count > 0
-                      ? ` — ${activeStats.count} Event${activeStats.count > 1 ? 's' : ''}`
+                      ? ` · ${activeStats.count} Event${activeStats.count > 1 ? 's' : ''}`
                       : ''}
                   </p>
 

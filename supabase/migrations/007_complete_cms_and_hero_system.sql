@@ -121,7 +121,7 @@ ALTER TABLE public.contact_enquiries
 -- Seed missing system CMS pages idempotently
 INSERT INTO public.cms_pages (slug, title, tamil_title, page_type, seo_title, seo_description, status)
 VALUES
-  ('gallery', 'Gallery', 'நினைவுத் தொகுப்பு', 'SYSTEM', 'Gallery — Moments & Memories | THEZAR Events', 'Explore the THEZAR Memory Collection through our diagonal infinite photo wall and curated event photo archive.', 'PUBLISHED'),
+  ('gallery', 'Gallery', 'நினைவுத் தொகுப்பு', 'SYSTEM', 'Gallery: Moments & Memories | THEZAR Events', 'Explore the THEZAR Memory Collection through our diagonal infinite photo wall and curated event photo archive.', 'PUBLISHED'),
   ('privacy-policy', 'Privacy Policy', 'தனியுரிமைக் கொள்கை', 'SYSTEM', 'Privacy Policy | THEZAR Events', 'Privacy and data protection practices for THEZAR Events & Experiences.', 'PUBLISHED'),
   ('terms-and-conditions', 'Terms & Conditions', 'விதிமுறைகள் மற்றும் நிபந்தனைகள்', 'SYSTEM', 'Terms & Conditions | THEZAR Events', 'Terms governing participation, registration, and ticketing with THEZAR Events.', 'PUBLISHED'),
   ('refund-policy', 'Refund & Cancellation Policy', 'திருப்பிச் செலுத்தும் கொள்கை', 'SYSTEM', 'Refund Policy | THEZAR Events', 'Ticket refund and cancellation terms for THEZAR Events.', 'PUBLISHED')

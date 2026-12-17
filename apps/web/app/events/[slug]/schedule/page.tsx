@@ -32,7 +32,7 @@ export default async function EventSchedulePage({
             ]}
           />
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-            {event.name} — Schedule
+            {event.name} | Schedule
           </h1>
           <div className="space-y-3">
             {schedules.length === 0 ? (

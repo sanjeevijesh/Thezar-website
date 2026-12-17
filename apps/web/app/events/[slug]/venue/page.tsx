@@ -28,7 +28,7 @@ export default async function EventVenuePage({ params }: { params: Promise<{ slu
             ]}
           />
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-            {event.name} — Venue &amp; Contact
+            {event.name} | Venue &amp; Contact
           </h1>
           <div className="bg-white rounded-[12px] p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-5">
             <div className="flex items-start gap-3">

@@ -16,7 +16,7 @@ export default async function HomePage() {
         <main id="main-content" className="flex-1 bg-white text-[#171717] flex items-center justify-center p-8">
           <div className="max-w-xl bg-white rounded-[16px] p-8 border border-[#E2E8F0] shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-center space-y-4">
             <h1 className="font-heading text-2xl font-bold text-[#171717]">
-              THEZAR Events — Database Configuration Required
+              THEZAR Events: Database Configuration Required
             </h1>
             <p className="text-sm text-[#64748B]">
               Persistent Supabase PostgreSQL credentials (<code>NEXT_PUBLIC_SUPABASE_URL</code> and{' '}

@@ -71,7 +71,7 @@ export async function PATCH(
         userId: updated.userId,
         eventId: updated.eventId,
         districtId: updated.districtId || null,
-        title: `Registration Approved — ${event.name}`,
+        title: `Registration Approved: ${event.name}`,
         message: `Your registration (${updated.registrationCode}) has been approved!`,
       });
     } else if (updated && updated.status === 'REJECTED') {
@@ -79,7 +79,7 @@ export async function PATCH(
         userId: updated.userId,
         eventId: updated.eventId,
         districtId: updated.districtId || null,
-        title: `Registration Update — ${event.name}`,
+        title: `Registration Update: ${event.name}`,
         message: `Your registration (${updated.registrationCode}) was not approved. Reason: ${updated.rejectionReason || 'Contact support.'}`,
       });
     }

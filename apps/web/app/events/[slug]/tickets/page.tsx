@@ -39,7 +39,7 @@ export default async function EventTicketsPage({
               TICKETS &amp; PASSES
             </span>
             <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-              {event.name} — Passes
+              {event.name} | Passes
             </h1>
           </div>
 

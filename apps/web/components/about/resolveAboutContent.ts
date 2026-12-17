@@ -325,11 +325,11 @@ export function resolveAboutContent(
       headingLine1: 'One belief.',
       headingLine2: 'Endless possibilities.',
       description:
-        'Everything we create begins with a purpose — to empower talent, inspire creativity and bring people closer together.',
+        'Everything we create begins with a purpose: to empower talent, inspire creativity and bring people closer together.',
       panels: [
         {
           id: 'vision',
-          numberLabel: '01 — THE FUTURE',
+          numberLabel: '01 · THE FUTURE',
           title: 'Our Vision',
           headline: visionSection?.heading || 'A world where every talent has a stage.',
           description:
@@ -345,7 +345,7 @@ export function resolveAboutContent(
         },
         {
           id: 'mission',
-          numberLabel: '02 — THE PURPOSE',
+          numberLabel: '02 · THE PURPOSE',
           title: 'Our Mission',
           headline: missionSection?.heading || 'Turning passion into possibilities.',
           description:

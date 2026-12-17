@@ -37,7 +37,7 @@ export default async function EventCategoriesPage({
               COMPETITION DIVISIONS
             </span>
             <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-              {event.name} — Categories
+              {event.name} | Categories
             </h1>
           </div>
 

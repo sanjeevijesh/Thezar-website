@@ -17,7 +17,7 @@ interface CommunityPortraitGalleryProps {
 }
 
 /**
- * Section 05: People Behind the Experiences — Staggered 4-column editorial photography.
+ * Section 05: People Behind the Experiences: Staggered 4-column editorial photography.
  */
 export function CommunityPortraitGallery({
   eyebrow,

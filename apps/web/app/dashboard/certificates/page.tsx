@@ -53,7 +53,7 @@ export default function ParticipantCertificatesPage() {
                 <div key={c.id} className="bg-white rounded-[12px] p-6 border-2 border-[#E9B44C] shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-2">
                   <span className="font-mono text-xs font-bold text-[#805A12]">{c.certificateCode}</span>
                   <h2 className="font-heading text-xl font-bold text-[#171717]">{evt?.name || 'THEZAR Event'}</h2>
-                  <p className="text-sm text-[#292929]">{c.participantName} — {c.certificateType}</p>
+                  <p className="text-sm text-[#292929]">{c.participantName} ({c.certificateType})</p>
                 </div>
               );
             })}

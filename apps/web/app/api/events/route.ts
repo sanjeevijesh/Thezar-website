@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Duplicate event workflow (copies config & content only — never registrations/payments/tickets)
+    // Duplicate event workflow (copies config & content only: never registrations/payments/tickets)
     if (body.action === 'DUPLICATE' && body.sourceEventId) {
       const source = await db.getEventById(body.sourceEventId);
       if (!source || !canAccessEvent(ctx.user, source)) {

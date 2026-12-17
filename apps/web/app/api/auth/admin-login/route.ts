@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Role, district assignments, and permissions are ALWAYS loaded from DB — never from browser payload
+    // Role, district assignments, and permissions are ALWAYS loaded from DB: never from browser payload
     await setSessionCookie({
       userId: adminUser.id,
       fullName: adminUser.fullName,

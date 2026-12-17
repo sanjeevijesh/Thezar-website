@@ -28,7 +28,7 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ s
             ]}
           />
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight">
-            {event.name} — Gallery
+            {event.name} | Gallery
           </h1>
           {items.length === 0 ? (
             <div className="bg-white p-8 rounded-[12px] border border-[#E2E8F0] shadow-[0_1px_3px_rgba(0,0,0,0.04)] text-sm text-[#64748B]">

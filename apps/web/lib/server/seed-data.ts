@@ -382,7 +382,7 @@ export function createInitialPlatformState(): PlatformStoreState {
       title: 'Gallery',
       tamilTitle: 'நினைவுத் தொகுப்பு',
       pageType: 'SYSTEM',
-      seoTitle: 'Gallery — Moments & Memories | THEZAR Events',
+      seoTitle: 'Gallery: Moments & Memories | THEZAR Events',
       seoDescription:
         'Explore the THEZAR Memory Collection through our diagonal infinite photo wall and curated event photo archive.',
       ogImageUrl: '/images/events/wib-2026/wib-meetup-2026-banner.jpg',
@@ -485,7 +485,7 @@ export function createInitialPlatformState(): PlatformStoreState {
       tamilHeading: 'மாவட்ட வாரியான நிகழ்வுகள்',
       subheading: 'MULTI-DISTRICT PRESENCE',
       description:
-        'Discover events happening across Tamil Nadu districts — curated with local organizers and dedicated district chapters.',
+        'Discover events happening across Tamil Nadu districts, curated with local organizers and dedicated district chapters.',
       buttonText: 'Explore All Districts',
       buttonHref: '/districts',
       backgroundTheme: 'white',
@@ -547,7 +547,7 @@ export function createInitialPlatformState(): PlatformStoreState {
           {
             num: '03',
             title: 'Your Experience Starts with Ease',
-            desc: 'Discover events, register effortlessly and access your digital tickets — all through a seamless platform designed around you.',
+            desc: 'Discover events, register effortlessly and access your digital tickets, all through a seamless platform designed around you.',
           },
           {
             num: '04',
@@ -693,7 +693,7 @@ export function createInitialPlatformState(): PlatformStoreState {
     description:
       'Step into a world of sweetness, creativity and celebration. THEZAR proudly presents Cake Thiruvila, a festival dedicated to the art of baking, bringing together passionate bakers, creative minds and cake enthusiasts.',
     tamilDescription:
-      'பேக்கிங் கலை, படைப்பாற்றல் மற்றும் திறமையைக் கொண்டாடும் இனிமையான திருவிழா — கேக் திருவிழா.',
+      'பேக்கிங் கலை, படைப்பாற்றல் மற்றும் திறமையைக் கொண்டாடும் இனிமையான திருவிழா: கேக் திருவிழா.',
     platformCategoryId: '55555555-5555-4555-8555-555555555001',
     eventType: 'Food Festival & Competition',
     organizerName: 'THEZAR',
@@ -1178,9 +1178,9 @@ export function createInitialPlatformState(): PlatformStoreState {
     ],
     gallery: [
       { id: 'gal-1', eventId: cakeEventId, districtId: tutDistrictId, title: 'Three-Tiered Ivory & Burgundy Celebration Cake', caption: 'Promotional Showcase: Delicate buttercream, edible gold leaf, and crimson florals.', category: 'Cake Creations', imageUrl: '/images/cake-thiruvila/hero-cake.jpg', isPromotional: true, isPublished: true, displayOrder: 1 },
-      { id: 'gal-2', eventId: cakeEventId, districtId: tutDistrictId, title: 'Women in Business Meetup 2026 — Kovilpatti', caption: 'Organizers welcoming guests beside the signature THEZAR Events stage display in Kovilpatti.', category: 'Event Highlights', imageUrl: '/images/events/wib-2026/wib-meetup-2026-banner.jpg', isPromotional: false, isPublished: true, displayOrder: 2 },
+      { id: 'gal-2', eventId: cakeEventId, districtId: tutDistrictId, title: 'Women in Business Meetup 2026, Kovilpatti', caption: 'Organizers welcoming guests beside the signature THEZAR Events stage display in Kovilpatti.', category: 'Event Highlights', imageUrl: '/images/events/wib-2026/wib-meetup-2026-banner.jpg', isPromotional: false, isPublished: true, displayOrder: 2 },
       { id: 'gal-3', eventId: cakeEventId, districtId: tutDistrictId, title: 'Honoring Women Entrepreneurs on Stage', caption: 'Celebrating resilient founders with THEZAR Events appreciation awards.', category: 'Awards & Recognition', imageUrl: '/images/events/wib-2026/dual-achievers-stage.jpg', isPromotional: false, isPublished: true, displayOrder: 3 },
-      { id: 'gal-4', eventId: cakeEventId, districtId: tutDistrictId, title: 'The Grand Cake Competition — Winner Trophy', caption: 'Commemorative THEZAR Events trophy honoring The Grand Cake Competition winner.', category: 'Awards & Recognition', imageUrl: '/images/events/wib-2026/grand-cake-winner-trophy.jpg', isPromotional: true, isPublished: true, displayOrder: 4 },
+      { id: 'gal-4', eventId: cakeEventId, districtId: tutDistrictId, title: 'The Grand Cake Competition Winner Trophy', caption: 'Commemorative THEZAR Events trophy honoring The Grand Cake Competition winner.', category: 'Awards & Recognition', imageUrl: '/images/events/wib-2026/grand-cake-winner-trophy.jpg', isPromotional: true, isPublished: true, displayOrder: 4 },
       { id: 'gal-5', eventId: cakeEventId, districtId: tutDistrictId, title: 'Artisan Piping & Gold Leaf Craftsmanship', caption: 'Promotional Showcase: Precision hand-piped buttercream and gold detailing.', category: 'Baking Moments', imageUrl: '/images/cake-thiruvila/artisan-decorating.jpg', isPromotional: true, isPublished: true, displayOrder: 5 },
       { id: 'gal-6', eventId: cakeEventId, districtId: tutDistrictId, title: 'Community Cake Cutting Celebration', caption: 'Entrepreneurs, hosts, and attendees gathered together around the celebration cake.', category: 'Celebration Moments', imageUrl: '/images/events/wib-2026/community-cake-celebration.jpg', isPromotional: false, isPublished: true, displayOrder: 6 },
       { id: 'gal-7', eventId: cakeEventId, districtId: tutDistrictId, title: 'Keynote Inspiration from the Stage', caption: 'Sharing entrepreneurial stories and practical insights in Kovilpatti.', category: 'Keynote & Stage', imageUrl: '/images/events/wib-2026/keynote-speaker-stage.jpg', isPromotional: false, isPublished: true, displayOrder: 7 },

@@ -433,7 +433,7 @@ export default function AdminCmsBuilderPage() {
                   {versions.slice(0, 5).map((v) => (
                     <div key={v.id} className="flex items-center justify-between text-xs p-3 rounded-[8px] bg-[#FAFAFA] border border-[#F1F5F9]">
                       <span className="text-[#171717]">
-                        <strong>v{v.versionNumber}</strong> — {v.changeSummary || 'Saved snapshot'} ({new Date(v.createdAt).toLocaleString('en-IN')})
+                        <strong>v{v.versionNumber}</strong>: {v.changeSummary || 'Saved snapshot'} ({new Date(v.createdAt).toLocaleString('en-IN')})
                       </span>
                       <button
                         type="button"

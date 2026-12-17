@@ -61,7 +61,7 @@ export function MemoryPhotoTile({
               onCursorLeave();
             }
           }}
-          aria-label={`View memory: ${item.title} — ${item.eventName}`}
+          aria-label={`View memory: ${item.title} | ${item.eventName}`}
           className={`${archiveStyles.photoTileButton} ${
             customCursorActive ? archiveStyles.photoTileCustomCursor : ''
           }`}
@@ -69,7 +69,7 @@ export function MemoryPhotoTile({
           <div className={`${archiveStyles.hoverScaleLayer} ${aspectClass}`}>
             <ProgressiveImage
               src={item.imageUrl}
-              alt={`${item.title} — ${item.eventName}`}
+              alt={`${item.title} | ${item.eventName}`}
               mediaKind={item.mediaKind}
               priority={priority}
             />

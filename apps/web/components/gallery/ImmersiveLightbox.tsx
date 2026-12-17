@@ -230,7 +230,7 @@ export function ImmersiveLightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${currentItem.title} — Gallery Lightbox`}
+      aria-label={`${currentItem.title} | Gallery Lightbox`}
       className={backdropClass}
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
