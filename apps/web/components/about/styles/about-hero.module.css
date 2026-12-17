@@ -1,0 +1,236 @@
+.aboutHeroSection {
+  position: relative;
+  width: 100%;
+  min-height: clamp(640px, 84svh, 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #171717;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.75rem, 3.6vw, 3rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroTextureOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(181, 138, 52, 0.16) 0.85px, transparent 0.85px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    transparent 26%,
+    rgba(0, 0, 0, 0.45) 56%,
+    rgba(0, 0, 0, 1) 86%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    transparent 26%,
+    rgba(0, 0, 0, 0.45) 56%,
+    rgba(0, 0, 0, 1) 86%
+  );
+  opacity: 0;
+  animation: textureFadeIn 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes textureFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wordmarkStage {
+  position: relative;
+  width: 100%;
+  max-width: min(94vw, 720px);
+  margin: 0 auto;
+}
+
+@media (min-width: 1280px) {
+  .wordmarkStage {
+    max-width: 780px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .wordmarkStage {
+    max-width: 900px;
+  }
+}
+
+.innerCollagePrint {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .innerCollagePrint {
+    display: block;
+  }
+}
+
+.wordmarkRevealWrap {
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transition:
+    clip-path 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms ease;
+}
+
+.wordmarkRevealVisible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+@keyframes slowPhotoPanA {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes slowPhotoPanB {
+  0% {
+    transform: scale(1.12) translate3d(1.5%, 0.5%, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(1.5%, 0.5%, 0);
+  }
+}
+
+.heroMaskedLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.heroPanActiveA {
+  animation: slowPhotoPanA 15s ease-in-out infinite;
+}
+
+.heroPanActiveB {
+  animation: slowPhotoPanB 16s ease-in-out infinite;
+}
+
+.heroPanPaused {
+  animation-play-state: paused !important;
+}
+
+/* Floating Surrounding Print Animations (independent nested layer) */
+@keyframes aboutPhotoFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+.floatingLayer {
+  animation-name: aboutPhotoFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.floatingPaused,
+.floatingWrapper:hover .floatingLayer,
+.floatingWrapper:focus-within .floatingLayer {
+  animation-play-state: paused;
+}
+
+.floatingEntrance {
+  opacity: 0;
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatingEntranceFromLeft {
+  transform: translate3d(-28px, 12px, 0);
+}
+
+.floatingEntranceFromRight {
+  transform: translate3d(28px, 12px, 0);
+}
+
+.floatingEntranceVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.floatingPrintCard {
+  position: relative;
+  display: block;
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 34px -10px rgba(23, 23, 23, 0.14);
+  transform: rotate(var(--print-rotate, 0deg));
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floatingWrapper:hover {
+    z-index: 35 !important;
+  }
+
+  .floatingWrapper:hover .floatingPrintCard,
+  .floatingWrapper:focus-within .floatingPrintCard {
+    transform: rotate(0deg) scale(1.06);
+    border-color: rgba(233, 180, 76, 0.85);
+    box-shadow: 0 24px 48px -12px rgba(23, 23, 23, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroTextureOverlay {
+    opacity: 1;
+    animation: none;
+  }
+
+  .wordmarkRevealWrap {
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .heroPanActiveA,
+  .heroPanActiveB,
+  .floatingLayer {
+    animation: none !important;
+  }
+
+  .floatingEntrance {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .heroMaskedLayer {
+    transition: opacity 250ms ease;
+  }
+}

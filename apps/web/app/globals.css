@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-manrope: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-tamil: 'Noto Sans Tamil', 'Inter', sans-serif;
+
+  /* Core Backgrounds */
+  --background: #FFFFFF;
+  --background-secondary: #FAFAFA;
+  --surface: #FFFFFF;
+
+  /* Brand Colours */
+  --primary: #292929;
+  --primary-hover: #171717;
+  --primary-light: #F5F5F5;
+
+  /* Accent Colours */
+  --accent: #E9B44C;
+  --accent-hover: #D9A339;
+  --accent-light: #FCF1D9;
+  --accent-subtle: #FFFAF0;
+  --accent-text: #805A12;
+
+  /* Typography */
+  --text-primary: #171717;
+  --text-secondary: #64748B;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --border-hover: #CBD5E1;
+
+  /* Functional Colours */
+  --success: #15803D;
+  --success-light: #DCFCE7;
+
+  --warning: #B45309;
+  --warning-light: #FEF3C7;
+
+  --error: #DC2626;
+  --error-light: #FEE2E2;
+
+  --info: #2563EB;
+  --info-light: #DBEAFE;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--text-primary);
+  scroll-padding-top: 84px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter), var(--font-tamil), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), var(--font-tamil), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil), var(--font-inter), sans-serif;
+  line-height: 1.75;
+}
+
+/* Accessible keyboard focus states */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--text-inverse);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--accent);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Clean subtle divider */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border) 25%, var(--accent) 50%, var(--border) 75%, transparent 100%);
+}
+
+/* Subtle SaaS / Editorial Motion System */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-animate {
+  opacity: 0;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-image-animate {
+  opacity: 0;
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.scroll-reveal,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed,
+.scroll-reveal-left.is-revealed,
+.scroll-reveal-right.is-revealed,
+.scroll-reveal-scale.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-1 { transition-delay: 60ms; animation-delay: 60ms; }
+.stagger-2 { transition-delay: 120ms; animation-delay: 120ms; }
+.stagger-3 { transition-delay: 180ms; animation-delay: 180ms; }
+.stagger-4 { transition-delay: 240ms; animation-delay: 240ms; }
+.stagger-5 { transition-delay: 300ms; animation-delay: 300ms; }
+.stagger-6 { transition-delay: 360ms; animation-delay: 360ms; }
+
+/* Card elevation utility */
+.luxury-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+/* Smooth Carousel Deck Transitions */
+@keyframes bookPageFlipOutNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+  40% {
+    opacity: 0.96;
+    transform: translate3d(-5%, -4px, 0) rotateY(-12deg) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12%, 4px, 0) rotateY(-22deg) scale(0.94);
+  }
+}
+
+@keyframes bookPageFlipOutPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+  40% {
+    opacity: 0.96;
+    transform: translate3d(5%, -4px, 0) rotateY(12deg) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12%, 4px, 0) rotateY(22deg) scale(0.94);
+  }
+}
+
+@keyframes bookPageFlipInNext {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(6%, 8px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bookPageFlipInPrev {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(-6%, 8px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bookDockSlideNext {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(20px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bookDockSlidePrev {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-20px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.book-page-turn-next {
+  transform-origin: 15% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: bookPageFlipOutNext 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-page-turn-prev {
+  transform-origin: 85% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: bookPageFlipOutPrev 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-page-reveal-next {
+  will-change: transform, opacity;
+  animation: bookPageFlipInNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-page-reveal-prev {
+  will-change: transform, opacity;
+  animation: bookPageFlipInPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-dock-slide-next {
+  will-change: transform, opacity;
+  animation: bookDockSlideNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-dock-slide-prev {
+  will-change: transform, opacity;
+  animation: bookDockSlidePrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Full-Width 3D Coverflow Hero Carousel */
+.coverflow-stage {
+  perspective: 1400px;
+  --cf-shift-1: 42%;
+  --cf-shift-2: 72%;
+  --cf-rot-1: 22deg;
+  --cf-rot-2: 34deg;
+  --cf-depth-1: -110px;
+  --cf-depth-2: -220px;
+  --cf-scale-1: 0.86;
+  --cf-scale-2: 0.72;
+}
+
+@media (min-width: 640px) {
+  .coverflow-stage {
+    --cf-shift-1: 52%;
+    --cf-shift-2: 84%;
+    --cf-rot-1: 28deg;
+    --cf-rot-2: 40deg;
+    --cf-depth-1: -160px;
+    --cf-depth-2: -280px;
+    --cf-scale-1: 0.85;
+    --cf-scale-2: 0.72;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverflow-stage {
+    --cf-shift-1: 58%;
+    --cf-shift-2: 92%;
+    --cf-rot-1: 35deg;
+    --cf-rot-2: 46deg;
+    --cf-depth-1: -220px;
+    --cf-depth-2: -360px;
+    --cf-scale-1: 0.84;
+    --cf-scale-2: 0.70;
+  }
+}
+
+.coverflow-track {
+  transform-style: preserve-3d;
+}
+
+.coverflow-card {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 650ms ease;
+}
+
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+  animation: heroProgressFill 3000ms linear forwards;
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-animate,
+  .hero-image-animate,
+  .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print styles for Rules & Digital Event Pass */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

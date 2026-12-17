@@ -1,0 +1,61 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(18, 18, 18, 0.94);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    padding: 24px;
+  }
+}
+
+.backdropOpen {
+  opacity: 1;
+}
+
+.backdropClosing {
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.controlsChrome {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 320ms ease 120ms,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.backdropOpen .controlsChrome {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backdropClosing .controlsChrome {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.mediaFrame {
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .controlsChrome {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+}

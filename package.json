@@ -1,0 +1,29 @@
+{
+  "name": "thezar-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thezar - Multi-District Talent Competition Management Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "build:web": "npm run build --workspace=@thezar/web",
+    "build:api": "npm run build --workspace=@thezar/api",
+    "build:worker": "npm run build --workspace=@thezar/worker",
+    "dev": "npx --yes concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:worker\"",
+    "dev:web": "npm run dev --workspace=@thezar/web",
+    "dev:api": "npm run dev --workspace=@thezar/api",
+    "dev:worker": "npm run dev --workspace=@thezar/worker",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.6.2",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
