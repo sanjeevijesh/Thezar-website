@@ -8,6 +8,7 @@ import { FAQAccordion } from '@/components/FAQAccordion';
 import { HeroBannerCarousel } from '@/components/HeroBannerCarousel';
 import { UpcomingEventsShowcase } from '@/components/UpcomingEventsShowcase';
 import { CategoryExplorerShowcase } from '@/components/CategoryExplorerShowcase';
+import { TamilNaduInteractiveMap } from '@/components/TamilNaduInteractiveMap';
 import { OFFICIAL_FAQS } from '@/lib/faq-data';
 import type {
   AdvertisementCampaign,
@@ -119,24 +120,12 @@ export function CmsBlockRenderer({
         }
 
         if (section.blockType === 'DISTRICT_EXPLORER') {
-          const highlightDistricts = districts.slice(0, 8);
-          const fallbackDistrictImages: Record<string, string> = {
-            thoothukudi: '/images/districts/thoothukudi.jpg',
-            tirunelveli: '/images/districts/tirunelveli.jpg',
-            ariyalur: '/images/districts/ariyalur.jpg',
-            chengalpattu: '/images/districts/chengalpattu.jpg',
-            chennai: '/images/districts/chennai.jpg',
-            coimbatore: '/images/districts/coimbatore.jpg',
-            cuddalore: '/images/districts/cuddalore.jpg',
-            dharmapuri: '/images/districts/dharmapuri.jpg',
-          };
-
           return (
             <section
               key={section.id}
               className="py-16 sm:py-20 bg-white text-[#171717] border-b border-[#E2E8F0]"
             >
-              <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-10">
+              <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div className="space-y-2 max-w-2xl">
                     {subheading && (
@@ -165,62 +154,7 @@ export function CmsBlockRenderer({
                   )}
                 </div>
 
-                {/* Clean 4-Column Photographic SaaS Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {highlightDistricts.map((d) => {
-                    const count = events.filter(
-                      (e) => e.districtId === d.id || e.districtIds?.includes(d.id)
-                    ).length;
-                    const bannerSrc =
-                      fallbackDistrictImages[d.slug] || d.bannerUrl || '/districts-hero.jpg';
-
-                    return (
-                      <Link
-                        key={d.id}
-                        href={`/districts/${d.slug}`}
-                        className="group bg-white rounded-[12px] overflow-hidden border border-[#E2E8F0] hover:border-[#CBD5E1] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-                      >
-                        <div className="relative aspect-[16/10] bg-[#FAFAFA] overflow-hidden">
-                          <img
-                            src={bannerSrc}
-                            alt={`${d.name} district`}
-                            loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                          <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[6px] bg-[#292929]/90 text-white font-mono text-[11px] font-semibold tracking-wider">
-                            {d.code}
-                          </span>
-                        </div>
-
-                        <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                          <div className="space-y-1">
-                            <h3 className="font-heading text-lg font-bold text-[#171717]">
-                              {d.name}
-                            </h3>
-                            {d.tamilName && (
-                              <p className="font-tamil text-xs text-[#64748B]">
-                                {d.tamilName}
-                              </p>
-                            )}
-                            <p className="pt-1 flex items-center gap-1.5 text-xs text-[#64748B]">
-                              <MapPin className="w-3.5 h-3.5 text-[#805A12] shrink-0" />
-                              <span className="truncate">
-                                {count > 0
-                                  ? `${count} Event${count > 1 ? 's' : ''} • ${d.zone} Zone`
-                                  : `${d.zone} Zone Chapter`}
-                              </span>
-                            </p>
-                          </div>
-
-                          <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs font-semibold text-[#171717] group-hover:text-[#805A12] transition-colors">
-                            <span>Explore Events</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#E9B44C]" />
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
+                <TamilNaduInteractiveMap districts={districts} events={events} />
               </div>
             </section>
           );
