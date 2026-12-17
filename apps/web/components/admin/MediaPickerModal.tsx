@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Upload, Search, Check, X, Image as ImageIcon, FolderOpen, Loader2 } from 'lucide-react';
 import type { MediaAsset } from '@/lib/types';
+import { uploadMediaAsset } from '@/lib/client-upload';
 
 interface MediaPickerModalProps {
   isOpen: boolean;
@@ -57,23 +58,17 @@ export function MediaPickerModal({
     if (!file) return;
     setUploading(true);
     setError(null);
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('category', category === 'ALL' ? 'WEBSITE_ASSET' : category);
-    fd.append('altText', altText || file.name.replace(/\.[^/.]+$/, ''));
-    try {
-      const res = await fetch('/api/media', { method: 'POST', body: fd });
-      const d = await res.json();
-      if (!res.ok || !d.success || !d.asset) {
-        setError(d.error || 'Upload failed');
-      } else {
-        onSelect(d.asset);
-        onClose();
-      }
-    } catch {
-      setError('Network error during upload.');
-    } finally {
-      setUploading(false);
+    const result = await uploadMediaAsset(file, {
+      category: category === 'ALL' ? 'WEBSITE_ASSET' : category,
+      altText: altText || file.name.replace(/\.[^/.]+$/, ''),
+    });
+    setUploading(false);
+    e.target.value = '';
+    if (result.error || !result.asset) {
+      setError(result.error || 'Upload failed');
+    } else {
+      onSelect(result.asset);
+      onClose();
     }
   };
 
@@ -250,7 +245,7 @@ export function MediaPickerModal({
                     <span className="text-sm font-semibold text-[#171717]">
                       Click to choose JPEG, PNG, or WebP image
                     </span>
-                    <span className="text-xs text-[#64748B]">Max 10 MB • Saved to Media Library</span>
+                    <span className="text-xs text-[#64748B]">Auto-optimized for web · Saved to Media Library</span>
                   </>
                 )}
                 <input

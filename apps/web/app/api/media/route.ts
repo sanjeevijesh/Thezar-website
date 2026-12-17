@@ -110,10 +110,24 @@ export async function POST(req: NextRequest) {
 
     if (isSupabaseConfigured()) {
       const client = getSupabaseAdminClient();
-      const { error: uploadErr } = await client.storage.from(bucket).upload(safePath, buffer, {
+      let { error: uploadErr } = await client.storage.from(bucket).upload(safePath, buffer, {
         contentType: file.type,
         upsert: false,
       });
+
+      // Auto-create storage bucket if missing in a fresh Supabase project
+      if (uploadErr && /bucket|not found/i.test(uploadErr.message)) {
+        await client.storage.createBucket(bucket, {
+          public: !isPrivate,
+          fileSizeLimit: MAX_FILE_SIZE_BYTES,
+        });
+        const retry = await client.storage.from(bucket).upload(safePath, buffer, {
+          contentType: file.type,
+          upsert: false,
+        });
+        uploadErr = retry.error;
+      }
+
       if (uploadErr) {
         return NextResponse.json(
           { success: false, error: `Storage upload failed: ${uploadErr.message}` },

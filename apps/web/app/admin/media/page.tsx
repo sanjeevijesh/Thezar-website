@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Upload, Trash2, Copy, CheckCircle2, AlertCircle } from 'lucide-react';
 import { AdminShell } from '@/components/AdminShell';
 import type { MediaAsset } from '@/lib/types';
+import { uploadMediaAsset } from '@/lib/client-upload';
 
 export default function AdminMediaLibraryPage() {
   const [assets, setAssets] = useState<MediaAsset[]>([]);
@@ -31,16 +32,15 @@ export default function AdminMediaLibraryPage() {
     setUploading(true);
     setError(null);
     setNotice(null);
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('category', category === 'ALL' ? 'WEBSITE_ASSET' : category);
-    const res = await fetch('/api/media', { method: 'POST', body: fd });
-    const d = await res.json();
+    const result = await uploadMediaAsset(file, {
+      category: category === 'ALL' ? 'WEBSITE_ASSET' : category,
+    });
     setUploading(false);
-    if (!res.ok || !d.success) {
-      setError(d.error || 'Upload failed');
+    e.target.value = '';
+    if (result.error || !result.asset) {
+      setError(result.error || 'Upload failed');
     } else {
-      setNotice(`Uploaded "${d.asset.fileName}" successfully.`);
+      setNotice(`Uploaded "${result.asset.fileName}" successfully.`);
       load();
     }
   };
