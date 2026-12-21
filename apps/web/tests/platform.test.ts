@@ -326,6 +326,16 @@ test('Dynamic CMS, Hero Banners, Gallery Albums, Media Usage Guard & RBAC Bounda
     assert.equal(byUsername?.id, testAdmin.id);
     assert.equal(byEmail?.id, testAdmin.id);
     assert.equal(wrongPass, null);
+
+    // Platform category creation derives slug cleanly when omitted
+    const createdCat = await db.upsertPlatformCategory({
+      name: 'Stalls & Exhibitions',
+      tamilName: 'அரங்குகள் மற்றும் கண்காட்சிகள்',
+      description: 'Explore stall booking opportunities',
+      isActive: true,
+    });
+    assert.equal(createdCat.slug, 'stalls-exhibitions');
+    assert.equal(createdCat.name, 'Stalls & Exhibitions');
   } finally {
     if (hadFixture && originalFixture !== null) {
       fs.writeFileSync(fixturePath, originalFixture, 'utf8');

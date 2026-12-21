@@ -7,7 +7,7 @@ import {
   isAdminRole,
   isSuperAdmin,
 } from '@/lib/server/auth';
-import { db } from '@/lib/server/db';
+import { db, normalizeSlug } from '@/lib/server/db';
 import { isSupabaseConfigured, updateDevStore } from '@/lib/server/store';
 import { getSupabaseAdminClient } from '@/lib/server/supabase-db';
 
@@ -46,7 +46,18 @@ export async function POST(req: NextRequest) {
           { status: 403 }
         );
       }
-      const saved = await db.upsertPlatformCategory(body);
+      const platformName = typeof body.name === 'string' ? body.name.trim() : '';
+      if (!platformName) {
+        return NextResponse.json(
+          { success: false, error: 'Category name is required' },
+          { status: 400 }
+        );
+      }
+      const saved = await db.upsertPlatformCategory({
+        ...body,
+        name: platformName,
+        slug: normalizeSlug(body.slug, platformName),
+      });
       await db.logAudit({
         actorId: ctx.user.id,
         actorRole: ctx.user.role,
@@ -63,24 +74,30 @@ export async function POST(req: NextRequest) {
     if (!eventId) {
       return NextResponse.json({ success: false, error: 'eventId is required' }, { status: 400 });
     }
+    const categoryName = typeof body.name === 'string' ? body.name.trim() : '';
+    if (!categoryName) {
+      return NextResponse.json({ success: false, error: 'Category name is required' }, { status: 400 });
+    }
     const event = await db.getEventById(eventId);
     if (!event || !canAccessEvent(ctx.user, event)) {
       return NextResponse.json({ success: false, error: 'Event access denied' }, { status: 403 });
     }
+
+    const resolvedEventCatSlug = normalizeSlug(body.slug, categoryName);
 
     if (!isSupabaseConfigured()) {
       let saved: any = null;
       updateDevStore((d) => {
         const existing = body.id ? d.eventCategories.find((c) => c.id === body.id) : null;
         if (existing) {
-          Object.assign(existing, body);
+          Object.assign(existing, body, { name: categoryName, slug: resolvedEventCatSlug });
           saved = existing;
         } else {
           saved = {
             id: crypto.randomUUID(),
             eventId,
-            slug: (body.slug || body.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-            name: body.name,
+            slug: resolvedEventCatSlug,
+            name: categoryName,
             tamilName: body.tamilName || null,
             description: body.description || '',
             imageUrl: body.imageUrl || null,
@@ -108,8 +125,8 @@ export async function POST(req: NextRequest) {
       .upsert({
         ...(body.id ? { id: body.id } : {}),
         event_id: eventId,
-        slug: (body.slug || body.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        name: body.name,
+        slug: resolvedEventCatSlug,
+        name: categoryName,
         tamil_name: body.tamilName || null,
         description: body.description || '',
         image_url: body.imageUrl || null,

@@ -47,6 +47,21 @@ import {
 } from './supabase-db';
 import { hashPassword, hashToken, verifyPassword } from './crypto';
 
+/** Build a URL-safe lowercase slug from an explicit slug or fallback name. */
+export function normalizeSlug(slug?: string | null, fallbackName?: string | null): string {
+  const source = typeof slug === 'string' && slug.trim()
+    ? slug
+    : typeof fallbackName === 'string'
+      ? fallbackName
+      : '';
+  const cleaned = source
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || `item-${crypto.randomUUID().slice(0, 8)}`;
+}
+
 export const db = {
   // ---------------------------------------------------------------------------
   // RATE LIMITING & OTP CHALLENGES
@@ -820,19 +835,30 @@ export const db = {
     }));
   },
 
-  async upsertPlatformCategory(input: Partial<PlatformCategory> & { name: string; slug: string }): Promise<PlatformCategory> {
+  async upsertPlatformCategory(input: Partial<PlatformCategory> & { name: string; slug?: string }): Promise<PlatformCategory> {
     assertDatabaseReady();
+    const hasNameOrSlug =
+      (typeof input.slug === 'string' && input.slug.trim().length > 0) ||
+      (typeof input.name === 'string' && input.name.trim().length > 0);
+    if (!hasNameOrSlug) {
+      throw new Error('Category name or slug is required');
+    }
+    const resolvedSlug = normalizeSlug(input.slug, input.name);
+
     if (!isSupabaseConfigured()) {
       let saved!: PlatformCategory;
       updateDevStore((d) => {
         const existing = input.id ? d.platformCategories.find((x) => x.id === input.id) : null;
         if (existing) {
-          Object.assign(existing, input);
+          Object.assign(existing, {
+            ...input,
+            slug: input.slug ? normalizeSlug(input.slug, existing.name) : existing.slug,
+          });
           saved = existing;
         } else {
           saved = {
             id: crypto.randomUUID(),
-            slug: input.slug.toLowerCase(),
+            slug: resolvedSlug,
             name: input.name,
             tamilName: input.tamilName || null,
             description: input.description || null,
@@ -853,7 +879,7 @@ export const db = {
       .from('platform_event_categories')
       .upsert({
         ...(input.id ? { id: input.id } : {}),
-        slug: input.slug.toLowerCase(),
+        slug: resolvedSlug,
         name: input.name,
         tamil_name: input.tamilName || null,
         description: input.description || null,
