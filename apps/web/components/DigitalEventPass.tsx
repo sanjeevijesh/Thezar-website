@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { Download, Printer, ShieldCheck, Calendar, MapPin, Ticket } from 'lucide-react';
+import { Download, Printer, ShieldCheck, Calendar, MapPin, Ticket, Loader2 } from 'lucide-react';
 import { THEZAR_BRAND } from '@/lib/brand';
+import { downloadFullDigitalPass } from '@/lib/pass-download';
 
 interface DigitalEventPassProps {
   registrationCode: string;
@@ -35,6 +36,7 @@ export function DigitalEventPass({
   accentColor,
 }: DigitalEventPassProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -56,12 +58,27 @@ export function DigitalEventPass({
     };
   }, [passToken]);
 
-  const handleDownloadQr = () => {
-    if (!qrDataUrl) return;
-    const link = document.createElement('a');
-    link.href = qrDataUrl;
-    link.download = `THEZAR-PASS-${ticketCode || registrationCode}.png`;
-    link.click();
+  const handleDownloadPass = async () => {
+    if (!qrDataUrl || downloading) return;
+    setDownloading(true);
+    try {
+      await downloadFullDigitalPass({
+        registrationCode,
+        ticketCode,
+        participantName,
+        categoryName,
+        ticketTypeName,
+        eventName,
+        eventTamilName,
+        eventDate,
+        venueName,
+        passToken,
+        status,
+        accentColor,
+      });
+    } finally {
+      setDownloading(false);
+    }
   };
 
   const handlePrint = () => {
@@ -126,9 +143,12 @@ export function DigitalEventPass({
               <span className="font-mono text-base font-bold text-[#171717]">
                 {ticketCode || registrationCode}
               </span>
-              {ticketCode && registrationCode && ticketCode !== `TKT-${registrationCode}` && (
-                <span className="block font-mono text-[11px] text-[#64748B]">{registrationCode}</span>
-              )}
+              {ticketCode &&
+                registrationCode &&
+                ticketCode !== registrationCode &&
+                ticketCode !== `TKT-${registrationCode}` && (
+                  <span className="block font-mono text-[11px] text-[#64748B]">{registrationCode}</span>
+                )}
             </div>
             <div>
               <span className="block text-[11px] uppercase tracking-wider text-[#64748B]">
@@ -193,11 +213,16 @@ export function DigitalEventPass({
       <div className="flex flex-wrap items-center justify-center gap-3 no-print">
         <button
           type="button"
-          onClick={handleDownloadQr}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#292929] hover:bg-[#171717] text-white text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
+          onClick={handleDownloadPass}
+          disabled={!qrDataUrl || downloading}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#292929] hover:bg-[#171717] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
         >
-          <Download className="w-4 h-4 text-[#E9B44C]" />
-          <span>Download QR Pass</span>
+          {downloading ? (
+            <Loader2 className="w-4 h-4 text-[#E9B44C] animate-spin" />
+          ) : (
+            <Download className="w-4 h-4 text-[#E9B44C]" />
+          )}
+          <span>{downloading ? 'Preparing Ticket...' : 'Download Ticket Pass'}</span>
         </button>
         <button
           type="button"
