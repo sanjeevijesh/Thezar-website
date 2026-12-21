@@ -207,6 +207,9 @@ test('End-to-End Multi-Event, Ticketing Inventory, Check-in & Duplicate Preventi
   });
   assert.equal(dupCheck.success, false);
   assert.equal(dupCheck.status, 'ALREADY_CHECKED_IN');
+
+  const attList = await dbCommerce.listAttendance({ eventId: evt.id });
+  assert.ok(attList.some((a) => a.ticketId === issued.tickets[0].id));
   } finally {
     if (hadFixture && originalFixture !== null) {
       fs.writeFileSync(fixturePath, originalFixture, 'utf8');

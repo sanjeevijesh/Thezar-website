@@ -30,6 +30,7 @@ export async function GET(req: NextRequest) {
       allEvents,
       allDistricts,
       allRegistrations,
+      allTickets,
       allPayments,
       allRefunds,
       allAttendance,
@@ -44,6 +45,7 @@ export async function GET(req: NextRequest) {
       db.listEvents({ includeUnpublished: true }),
       db.listDistricts(isSuperAdmin(ctx.user)),
       dbCommerce.listRegistrations(),
+      dbCommerce.listTickets(),
       dbCommerce.listPayments(),
       dbCommerce.listRefunds(),
       dbCommerce.listAttendance(),
@@ -81,12 +83,17 @@ export async function GET(req: NextRequest) {
       ? allAttendance
       : allAttendance.filter((a) => scopedEventIds.has(a.eventId));
 
+    let tickets = isSuperAdmin(ctx.user)
+      ? allTickets
+      : allTickets.filter((t) => scopedEventIds.has(t.eventId));
+
     let refunds = isSuperAdmin(ctx.user)
       ? allRefunds
       : allRefunds.filter((r) => r.eventId && scopedEventIds.has(r.eventId));
 
     if (filterEventId && filterEventId !== 'ALL') {
       registrations = registrations.filter((r) => r.eventId === filterEventId);
+      tickets = tickets.filter((t) => t.eventId === filterEventId);
       payments = payments.filter((p) => p.eventId === filterEventId);
       attendance = attendance.filter((a) => a.eventId === filterEventId);
       refunds = refunds.filter((r) => r.eventId === filterEventId);
@@ -300,6 +307,7 @@ export async function GET(req: NextRequest) {
       byDistrict,
       byCategory,
       registrations,
+      tickets,
       payments,
       refunds,
       attendance,

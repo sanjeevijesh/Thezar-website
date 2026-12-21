@@ -768,18 +768,29 @@ export const dbCommerce = {
     return (data || []).map(mapTicketRow);
   },
 
-  async listTicketsForEvent(eventId: string): Promise<TicketRecord[]> {
+  async listTickets(filters?: { eventId?: string }): Promise<TicketRecord[]> {
     assertDatabaseReady();
     if (!isSupabaseConfigured()) {
-      return getDevStore().tickets.filter((t) => t.eventId === eventId);
+      let list = getDevStore().tickets;
+      if (filters?.eventId) list = list.filter((t) => t.eventId === filters.eventId);
+      return list;
     }
     const client = getSupabaseAdminClient();
-    const { data } = await client
-      .from('tickets')
-      .select('*')
-      .eq('event_id', eventId)
-      .order('issued_at', { ascending: false });
+    const buildQuery = (selectClause: string) => {
+      let q = client.from('tickets').select(selectClause);
+      if (filters?.eventId) q = q.eq('event_id', filters.eventId);
+      return q.order('issued_at', { ascending: false });
+    };
+    let { data, error } = await buildQuery('*, ticket_types(name), event_registrations(registration_code)');
+    if (error) {
+      const fallback = await buildQuery('*');
+      data = fallback.data;
+    }
     return (data || []).map(mapTicketRow);
+  },
+
+  async listTicketsForEvent(eventId: string): Promise<TicketRecord[]> {
+    return this.listTickets({ eventId });
   },
 
   async revokeTicket(ticketId: string, reason: string): Promise<void> {
@@ -1445,28 +1456,54 @@ export const dbCommerce = {
 
     const client = getSupabaseAdminClient();
     let ticketRow: any = null;
+    let passRow: any = null;
+
     if (input.passToken) {
-      const { data } = await client.from('tickets').select('*').eq('pass_token', input.passToken.trim()).maybeSingle();
+      const cleanToken = input.passToken.trim();
+      const { data } = await client.from('tickets').select('*').eq('pass_token', cleanToken).maybeSingle();
       ticketRow = data;
+      if (!ticketRow) {
+        const { data: pRow } = await client
+          .from('event_passes')
+          .select('*')
+          .eq('pass_token', cleanToken)
+          .maybeSingle();
+        passRow = pRow;
+      }
     } else if (input.ticketCode) {
       const { data } = await client.from('tickets').select('*').ilike('ticket_code', input.ticketCode.trim()).maybeSingle();
       ticketRow = data;
     }
 
     let regRow: any = null;
-    if (ticketRow?.registration_id) {
-      const { data } = await client.from('event_registrations').select('*').eq('id', ticketRow.registration_id).maybeSingle();
+    const regLookupId = ticketRow?.registration_id || passRow?.registration_id;
+    if (regLookupId) {
+      const { data } = await client.from('event_registrations').select('*').eq('id', regLookupId).maybeSingle();
       regRow = data;
     } else if (input.registrationCode) {
-      const { data } = await client.from('event_registrations').select('*').ilike('registration_code', input.registrationCode.trim()).maybeSingle();
+      const { data } = await client
+        .from('event_registrations')
+        .select('*')
+        .ilike('registration_code', input.registrationCode.trim())
+        .maybeSingle();
       regRow = data;
     }
 
-    if (!ticketRow && !regRow) {
+    if (!ticketRow && regRow) {
+      const { data: regTickets } = await client
+        .from('tickets')
+        .select('*')
+        .eq('registration_id', regRow.id)
+        .order('issued_at', { ascending: true })
+        .limit(1);
+      ticketRow = regTickets?.[0] || null;
+    }
+
+    if (!ticketRow && !regRow && !passRow) {
       return { success: false, status: 'INVALID_TICKET', message: 'Invalid ticket or pass token.' };
     }
 
-    const targetEventId = ticketRow?.event_id || regRow?.event_id;
+    const targetEventId = ticketRow?.event_id || regRow?.event_id || passRow?.event_id;
     if (input.eventId && targetEventId !== input.eventId) {
       return { success: false, status: 'WRONG_EVENT', message: 'This ticket belongs to a different event.' };
     }
@@ -1474,7 +1511,7 @@ export const dbCommerce = {
     if (ticketRow?.status === 'CANCELLED' || regRow?.status === 'CANCELLED') {
       return { success: false, status: 'CANCELLED_TICKET', message: 'Ticket has been cancelled.' };
     }
-    if (ticketRow?.status === 'REVOKED') {
+    if (ticketRow?.status === 'REVOKED' || passRow?.status === 'REVOKED') {
       return { success: false, status: 'REVOKED_TICKET', message: 'Ticket has been revoked.' };
     }
     if (regRow && regRow.fee_paise > 0 && regRow.payment_status !== 'PAID') {
@@ -1497,10 +1534,34 @@ export const dbCommerce = {
       };
     }
 
+    if (ticketRow || regRow) {
+      let existingAttQuery = client.from('event_attendance').select('id, checked_in_at');
+      if (ticketRow && regRow) {
+        existingAttQuery = existingAttQuery.or(`ticket_id.eq.${ticketRow.id},registration_id.eq.${regRow.id}`);
+      } else if (ticketRow) {
+        existingAttQuery = existingAttQuery.eq('ticket_id', ticketRow.id);
+      } else if (regRow) {
+        existingAttQuery = existingAttQuery.eq('registration_id', regRow.id);
+      }
+      const { data: existingAtt } = await existingAttQuery.limit(1).maybeSingle();
+      if (existingAtt) {
+        return {
+          success: false,
+          status: 'ALREADY_CHECKED_IN',
+          message: 'Already checked in.',
+          checkedInAt: existingAtt.checked_in_at,
+          registration: {
+            registrationCode: regRow?.registration_code || ticketRow?.ticket_code,
+            fullName: regRow?.full_name || ticketRow?.attendee_name,
+          },
+        };
+      }
+    }
+
     if (input.checkIn) {
       if (ticketRow) {
         // Atomic conditional update to prevent simultaneous duplicate check-in race conditions
-        const { data: updatedTkt } = await client
+        const { data: updatedTkt, error: ticketUpdateErr } = await client
           .from('tickets')
           .update({ status: 'USED', checked_in_at: now, checked_in_by: input.actorId })
           .eq('id', ticketRow.id)
@@ -1508,37 +1569,74 @@ export const dbCommerce = {
           .select('id')
           .maybeSingle();
 
+        if (ticketUpdateErr) {
+          throw new Error(ticketUpdateErr.message || 'Failed to update ticket check-in status.');
+        }
         if (!updatedTkt) {
           return { success: false, status: 'ALREADY_CHECKED_IN', message: 'Already checked in.' };
         }
       }
 
-      if (regRow) {
-        const { data: passRow } = await client
+      if (!passRow && regRow) {
+        const { data: pRow } = await client
           .from('event_passes')
           .select('id')
           .eq('registration_id', regRow.id)
           .maybeSingle();
-
-        if (passRow) {
-          const { error: attErr } = await client.from('event_attendance').insert({
-            event_id: targetEventId,
-            district_id: regRow.district_id || null,
-            registration_id: regRow.id,
-            ticket_id: ticketRow?.id || null,
-            pass_id: passRow.id,
-            checked_in_by: input.actorId,
-            check_in_method: input.passToken ? 'QR_SCAN' : 'MANUAL_ID',
-            entry_location: input.entryLocation || 'Main Gate',
-            is_manual_override: Boolean(input.isManualOverride),
-            override_reason: input.overrideReason || null,
-            checked_in_at: now,
-          });
-          if (attErr && attErr.code === '23505') {
-            return { success: false, status: 'ALREADY_CHECKED_IN', message: 'Already checked in.' };
-          }
-        }
+        passRow = pRow;
       }
+
+      let resolvedDistrictId: string | null = regRow?.district_id || null;
+      if (!resolvedDistrictId && targetEventId) {
+        const { data: evtRow } = await client
+          .from('thezar_events')
+          .select('district_id')
+          .eq('id', targetEventId)
+          .maybeSingle();
+        resolvedDistrictId = evtRow?.district_id || null;
+      }
+
+      const canInsertAttendance = Boolean((regRow && passRow) || ticketRow);
+      if (canInsertAttendance) {
+        const { error: attErr } = await client.from('event_attendance').insert({
+          event_id: targetEventId,
+          district_id: resolvedDistrictId,
+          registration_id: regRow?.id || null,
+          ticket_id: ticketRow?.id || null,
+          pass_id: passRow?.id || null,
+          checked_in_by: input.actorId,
+          check_in_method: input.passToken ? 'QR_SCAN' : 'MANUAL_ID',
+          entry_location: input.entryLocation || 'Main Gate',
+          is_manual_override: Boolean(input.isManualOverride),
+          override_reason: input.overrideReason || null,
+          checked_in_at: now,
+        });
+        if (attErr && attErr.code === '23505') {
+          return { success: false, status: 'ALREADY_CHECKED_IN', message: 'Already checked in.' };
+        }
+        // Note: if migration 009 is not yet applied (23502 NOT NULL on pass_id/registration_id),
+        // tickets.checked_in_at is still persisted and surfaced via listAttendance().
+      }
+    }
+
+    let resolvedTicketTypeName: string | null = null;
+    if (ticketRow?.ticket_type_id) {
+      const { data: ttRow } = await client
+        .from('ticket_types')
+        .select('name')
+        .eq('id', ticketRow.ticket_type_id)
+        .maybeSingle();
+      resolvedTicketTypeName = ttRow?.name || null;
+    }
+
+    let resolvedCategoryName: string | null = null;
+    if (regRow?.category_id) {
+      const { data: catRow } = await client
+        .from('event_categories')
+        .select('name')
+        .eq('id', regRow.category_id)
+        .maybeSingle();
+      resolvedCategoryName = catRow?.name || null;
     }
 
     return {
@@ -1548,6 +1646,7 @@ export const dbCommerce = {
       registration: {
         registrationCode: regRow?.registration_code || ticketRow?.ticket_code,
         fullName: regRow?.full_name || ticketRow?.attendee_name,
+        categoryName: resolvedCategoryName || resolvedTicketTypeName,
         district: regRow?.district || '',
       },
     };
@@ -1562,19 +1661,47 @@ export const dbCommerce = {
       return list;
     }
     const client = getSupabaseAdminClient();
-    let q = client.from('event_attendance').select('*, event_registrations(registration_code, full_name)');
-    if (filters?.eventId) q = q.eq('event_id', filters.eventId);
-    if (filters?.districtId) q = q.eq('district_id', filters.districtId);
-    const { data } = await q.order('checked_in_at', { ascending: false });
-    return (data || []).map((r: any) => ({
+    const buildAttQuery = (selectClause: string) => {
+      let q = client.from('event_attendance').select(selectClause);
+      if (filters?.eventId) q = q.eq('event_id', filters.eventId);
+      if (filters?.districtId) q = q.eq('district_id', filters.districtId);
+      return q.order('checked_in_at', { ascending: false });
+    };
+
+    const buildTicketQuery = (selectClause: string) => {
+      let q = client.from('tickets').select(selectClause).not('checked_in_at', 'is', null);
+      if (filters?.eventId) q = q.eq('event_id', filters.eventId);
+      return q.order('checked_in_at', { ascending: false });
+    };
+
+    let [{ data: attRows, error: attErr }, { data: checkedInTickets, error: ticketErr }] = await Promise.all([
+      buildAttQuery(
+        '*, event_registrations(registration_code, full_name, district_id, event_categories(name)), tickets(ticket_code, attendee_name, ticket_types(name))'
+      ),
+      buildTicketQuery(
+        '*, ticket_types(name), event_registrations(registration_code, full_name, district_id, event_categories(name)), thezar_events(district_id)'
+      ),
+    ]);
+
+    if (attErr) {
+      const fallbackAtt = await buildAttQuery('*');
+      attRows = fallbackAtt.data;
+    }
+    if (ticketErr) {
+      const fallbackTickets = await buildTicketQuery('*');
+      checkedInTickets = fallbackTickets.data;
+    }
+
+    const mappedAttendance: AttendanceRecord[] = (attRows || []).map((r: any) => ({
       id: r.id,
       eventId: r.event_id,
-      districtId: r.district_id,
+      districtId: r.district_id || r.event_registrations?.district_id || null,
       registrationId: r.registration_id,
       ticketId: r.ticket_id,
-      registrationCode: r.event_registrations?.registration_code || '',
-      participantName: r.event_registrations?.full_name || 'Participant',
-      passId: r.pass_id,
+      registrationCode: r.event_registrations?.registration_code || r.tickets?.ticket_code || '',
+      participantName: r.event_registrations?.full_name || r.tickets?.attendee_name || 'Participant',
+      categoryName: r.event_registrations?.event_categories?.name || r.tickets?.ticket_types?.name || null,
+      passId: r.pass_id || r.ticket_id || r.id,
       checkedInBy: r.checked_in_by,
       checkInMethod: r.check_in_method,
       entryLocation: r.entry_location,
@@ -1582,6 +1709,39 @@ export const dbCommerce = {
       overrideReason: r.override_reason,
       checkedInAt: r.checked_in_at,
     }));
+
+    const seenTicketIds = new Set(mappedAttendance.map((a) => a.ticketId).filter(Boolean));
+    const seenRegIds = new Set(mappedAttendance.map((a) => a.registrationId).filter(Boolean));
+
+    for (const t of (checkedInTickets || []) as any[]) {
+      if (t.id && seenTicketIds.has(t.id)) continue;
+      if (t.registration_id && seenRegIds.has(t.registration_id)) continue;
+
+      const resolvedDistrict = t.event_registrations?.district_id || t.thezar_events?.district_id || null;
+      if (filters?.districtId && resolvedDistrict !== filters.districtId) continue;
+
+      mappedAttendance.push({
+        id: t.id,
+        eventId: t.event_id,
+        districtId: resolvedDistrict,
+        registrationId: t.registration_id || null,
+        ticketId: t.id,
+        registrationCode: t.ticket_code || t.event_registrations?.registration_code || '',
+        participantName: t.attendee_name || t.event_registrations?.full_name || 'Participant',
+        categoryName: t.ticket_types?.name || t.event_registrations?.event_categories?.name || null,
+        passId: t.id,
+        checkedInBy: t.checked_in_by || null,
+        checkInMethod: 'QR_SCAN',
+        entryLocation: 'Main Gate',
+        isManualOverride: false,
+        overrideReason: null,
+        checkedInAt: t.checked_in_at,
+      });
+    }
+
+    return mappedAttendance.sort(
+      (a, b) => new Date(b.checkedInAt).getTime() - new Date(a.checkedInAt).getTime()
+    );
   },
 
   // ---------------------------------------------------------------------------
