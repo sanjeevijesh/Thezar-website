@@ -15,6 +15,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { AdminShell } from '@/components/AdminShell';
+import { MediaPickerField } from '@/components/admin/MediaPickerModal';
 import type { CmsPage, CmsSection, CmsVersion, NavigationItem } from '@/lib/types';
 
 const BLOCK_TYPES: CmsSection['blockType'][] = [
@@ -382,25 +383,25 @@ export default function AdminCmsBuilderPage() {
                       }}
                       className="px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-xs text-[#171717]"
                     />
-                    <input
-                      placeholder="Desktop Image URL"
+                    <MediaPickerField
+                      label="Desktop Image"
                       value={sec.desktopImageUrl || ''}
-                      onChange={(e) => {
+                      category="WEBSITE_ASSET"
+                      onChange={(url) => {
                         const next = [...sections];
-                        next[idx].desktopImageUrl = e.target.value;
+                        next[idx].desktopImageUrl = url;
                         setSections(next);
                       }}
-                      className="px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-xs text-[#171717]"
                     />
-                    <input
-                      placeholder="Mobile Image URL"
+                    <MediaPickerField
+                      label="Mobile Image"
                       value={sec.mobileImageUrl || ''}
-                      onChange={(e) => {
+                      category="WEBSITE_ASSET"
+                      onChange={(url) => {
                         const next = [...sections];
-                        next[idx].mobileImageUrl = e.target.value;
+                        next[idx].mobileImageUrl = url;
                         setSections(next);
                       }}
-                      className="px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-xs text-[#171717]"
                     />
                   </div>
                 </div>

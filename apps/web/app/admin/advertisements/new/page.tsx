@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { AdminShell } from '@/components/AdminShell';
+import { MediaPickerField } from '@/components/admin/MediaPickerModal';
 import type { AdCampaignType, District, ThezarEvent } from '@/lib/types';
 
 const AD_TYPES: AdCampaignType[] = [
@@ -185,10 +186,12 @@ export function AdCampaignEditor({ campaignId }: { campaignId?: string }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#171717]">Desktop Poster URL</label>
-              <input value={form.desktopPosterUrl} onChange={(e) => setForm({ ...form, desktopPosterUrl: e.target.value })} className="w-full px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-sm" />
-            </div>
+            <MediaPickerField
+              label="Desktop Poster Image"
+              value={form.desktopPosterUrl}
+              category="EVENT_POSTER"
+              onChange={(url) => setForm({ ...form, desktopPosterUrl: url })}
+            />
             <div className="space-y-1">
               <label className="text-xs font-semibold text-[#171717]">Target Pages (comma-separated, * for all)</label>
               <input value={form.targetPagesText} onChange={(e) => setForm({ ...form, targetPagesText: e.target.value })} className="w-full px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-sm font-mono" />

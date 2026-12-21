@@ -273,7 +273,7 @@ interface MediaPickerFieldProps {
 }
 
 /**
- * Compact image input + preview thumbnail + "Choose / Upload" Media Picker button.
+ * Compact image input + preview thumbnail + direct "Upload" from computer & "Library" Media Picker buttons.
  */
 export function MediaPickerField({
   label,
@@ -283,33 +283,82 @@ export function MediaPickerField({
   placeholder = '/images/...',
 }: MediaPickerFieldProps) {
   const [open, setOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  const handleDirectUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setUploadError(null);
+    const result = await uploadMediaAsset(file, {
+      category: category === 'ALL' ? 'WEBSITE_ASSET' : category,
+      altText: label || file.name.replace(/\.[^/.]+$/, ''),
+    });
+    setUploading(false);
+    e.target.value = '';
+    if (result.error || !result.asset) {
+      setUploadError(result.error || 'Upload failed');
+    } else {
+      onChange(result.asset.publicUrl);
+    }
+  };
 
   return (
     <div className="space-y-1.5">
       <label className="text-xs font-semibold text-[#171717] block">{label}</label>
-      <div className="flex items-center gap-2.5">
-        {value && (
-          <img
-            src={value}
-            alt={label}
-            className="w-12 h-10 rounded-[6px] object-cover border border-[#E2E8F0] shrink-0 bg-[#F5F5F5]"
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 flex-1 min-w-[180px]">
+          {value && (
+            <img
+              src={value}
+              alt={label}
+              className="w-11 h-9 rounded-[6px] object-cover border border-[#E2E8F0] shrink-0 bg-[#F5F5F5]"
+            />
+          )}
+          <input
+            type="text"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            className="w-full min-w-0 px-3 py-2 rounded-[8px] border border-[#E2E8F0] text-xs bg-white focus:border-[#292929] focus:outline-none"
           />
-        )}
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          className="flex-1 min-w-0 px-3 py-2 rounded-[8px] border border-[#E2E8F0] text-xs bg-white focus:border-[#292929] focus:outline-none"
-        />
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="px-3 py-2 rounded-[8px] border border-[#E2E8F0] bg-[#FAFAFA] hover:border-[#E9B44C] hover:bg-[#FFFAF0] text-xs font-semibold text-[#171717] shrink-0 cursor-pointer transition-colors"
-        >
-          Pick / Upload
-        </button>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <label
+            title="Upload image directly from your computer"
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] bg-[#292929] hover:bg-[#171717] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+              uploading ? 'opacity-60 pointer-events-none' : ''
+            }`}
+          >
+            {uploading ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E9B44C]" />
+            ) : (
+              <Upload className="w-3.5 h-3.5 text-[#E9B44C]" />
+            )}
+            <span>{uploading ? 'Uploading...' : 'Upload'}</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              onChange={handleDirectUpload}
+              disabled={uploading}
+              className="hidden"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-[8px] border border-[#E2E8F0] bg-[#FAFAFA] hover:border-[#E9B44C] hover:bg-[#FFFAF0] text-xs font-semibold text-[#171717] shrink-0 cursor-pointer transition-colors"
+          >
+            <FolderOpen className="w-3.5 h-3.5 text-[#805A12]" />
+            <span>Library</span>
+          </button>
+        </div>
       </div>
+
+      {uploadError && (
+        <p className="text-[11px] text-[#DC2626] font-medium">{uploadError}</p>
+      )}
 
       <MediaPickerModal
         isOpen={open}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, AlertCircle, ArrowRight, ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { AdminShell } from '@/components/AdminShell';
+import { MediaPickerField } from '@/components/admin/MediaPickerModal';
 import type { District, PlatformCategory } from '@/lib/types';
 
 export function EventWizardEditor({ eventId }: { eventId?: string }) {
@@ -462,24 +463,35 @@ export function EventWizardEditor({ eventId }: { eventId?: string }) {
             )}
 
             {step === 3 && (
-              <div className="space-y-4">
-                <h2 className="font-heading text-xl font-bold text-[#171717]">Step 3: Branding &amp; Media</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-[#171717]">Desktop Banner / Poster URL</label>
-                    <input value={form.desktopBannerUrl} onChange={(e) => setForm({ ...form, desktopBannerUrl: e.target.value })} className="w-full px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-sm" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-[#171717]">Mobile Banner URL</label>
-                    <input value={form.mobileBannerUrl} onChange={(e) => setForm({ ...form, mobileBannerUrl: e.target.value })} className="w-full px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-sm" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-[#171717]">Event Thumbnail URL</label>
-                    <input value={form.thumbnailUrl} onChange={(e) => setForm({ ...form, thumbnailUrl: e.target.value })} className="w-full px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] focus:border-[#292929] focus:outline-none text-sm" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-[#171717]">Event Accent Color</label>
-                    <input type="color" value={form.accentColor} onChange={(e) => setForm({ ...form, accentColor: e.target.value })} className="h-10 w-24 rounded-[8px] border border-[#E2E8F0]" />
+              <div className="space-y-5">
+                <div>
+                  <h2 className="font-heading text-xl font-bold text-[#171717]">Step 3: Branding &amp; Media</h2>
+                  <p className="text-xs text-[#64748B] mt-1">
+                    Upload posters and thumbnails directly from your computer, select from the Media Library, or paste a URL.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <MediaPickerField
+                    label="Desktop Banner / Poster"
+                    value={form.desktopBannerUrl}
+                    category="EVENT_POSTER"
+                    onChange={(url) => setForm({ ...form, desktopBannerUrl: url })}
+                  />
+                  <MediaPickerField
+                    label="Mobile Banner"
+                    value={form.mobileBannerUrl}
+                    category="EVENT_POSTER"
+                    onChange={(url) => setForm({ ...form, mobileBannerUrl: url })}
+                  />
+                  <MediaPickerField
+                    label="Event Thumbnail"
+                    value={form.thumbnailUrl}
+                    category="EVENT_POSTER"
+                    onChange={(url) => setForm({ ...form, thumbnailUrl: url })}
+                  />
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[#171717] block">Event Accent Color</label>
+                    <input type="color" value={form.accentColor} onChange={(e) => setForm({ ...form, accentColor: e.target.value })} className="h-10 w-24 rounded-[8px] border border-[#E2E8F0] cursor-pointer" />
                   </div>
                 </div>
               </div>
