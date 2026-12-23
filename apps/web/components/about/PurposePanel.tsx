@@ -30,19 +30,17 @@ export function PurposePanel({
       aria-expanded={isActive}
       aria-label={`${item.title}: ${item.headline}`}
       className={`${styles.purposePanelCard} ${
-        isActive ? styles.purposePanelCardActive : 'min-h-[124px] lg:min-h-0'
-      } text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B44C] focus-visible:ring-offset-2 ${
-        isActive ? 'min-h-[360px]' : ''
-      }`}
+        isActive ? 'min-h-[290px] sm:min-h-[340px] lg:min-h-0 ' + styles.purposePanelCardActive : 'min-h-[120px] lg:min-h-0'
+      } text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B44C] focus-visible:ring-offset-2`}
     >
-      {/* Full-colour background event photography */}
+      {/* Full-colour background event photography (subject-centered so collapsed & expanded frames never slice faces) */}
       <div className="absolute inset-0">
         <AboutPhoto
           src={item.imageUrl}
           alt={item.imageAlt}
           className="w-full h-full"
           imgClassName={`${styles.purposePanelImage} ${
-            item.id === 'vision' ? 'object-center' : 'object-center'
+            item.id === 'vision' ? 'object-[40%_22%]' : 'object-[48%_20%]'
           }`}
         />
       </div>
@@ -56,7 +54,7 @@ export function PurposePanel({
       />
 
       {/* Content */}
-      <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8 lg:p-10 text-white">
+      <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 text-white">
         {/* Top Row: Number label & minimal expand/collapse indicator */}
         <div className="flex items-center justify-between gap-4">
           <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#E9B44C]">

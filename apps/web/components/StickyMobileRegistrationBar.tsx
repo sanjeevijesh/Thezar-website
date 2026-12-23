@@ -24,6 +24,7 @@ export function StickyMobileRegistrationBar({
 
   return (
     <div
+      data-mobile-sticky-bar="true"
       className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white text-[#171717] border-t border-[#E2E8F0] px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] no-print"
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >

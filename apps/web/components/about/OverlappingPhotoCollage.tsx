@@ -36,28 +36,28 @@ export function OverlappingPhotoCollage({ photos }: OverlappingPhotoCollageProps
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] pb-10 sm:pb-14 md:pr-6">
+    <div className="relative mx-auto w-full max-w-[560px] px-3 sm:px-5 pt-3 pb-10 sm:pb-14 md:pr-6">
       {/* Primary tilted portrait/editorial print */}
       <ParallaxImage strength={-22} className="relative z-10 w-[78%] sm:w-[74%]">
         <ImageMaskReveal delayMs={80}>
           <figure className={`${styles.editorialPrint} ${styles.editorialPrintPrimary}`}>
+            <figcaption className="px-2.5 pt-1 pb-2 text-[11px] font-medium text-[#64748B] truncate">
+              {primary.title}
+            </figcaption>
             <AboutPhoto
               src={primary.imageUrl}
               alt={primary.title}
-              className="aspect-[4/5] rounded-[6px]"
-              imgClassName="object-top"
+              className="aspect-[3/4] rounded-[6px]"
+              imgClassName="object-center"
             />
-            <figcaption className="px-2.5 pt-2 pb-1 text-[11px] font-medium text-[#64748B] truncate">
-              {primary.title}
-            </figcaption>
           </figure>
         </ImageMaskReveal>
       </ParallaxImage>
 
-      {/* Secondary overlapping landscape print (right lower offset) */}
+      {/* Secondary overlapping landscape print (right lower offset without hiding card 1 caption) */}
       <ParallaxImage
         strength={30}
-        className="relative z-20 ml-auto -mt-20 sm:-mt-28 w-[64%] sm:w-[58%]"
+        className="relative z-20 ml-auto -mt-8 sm:-mt-12 w-[64%] sm:w-[58%]"
       >
         <ImageMaskReveal delayMs={200}>
           <figure className={`${styles.editorialPrint} ${styles.editorialPrintSecondary}`}>
@@ -65,6 +65,7 @@ export function OverlappingPhotoCollage({ photos }: OverlappingPhotoCollageProps
               src={secondary.imageUrl}
               alt={secondary.title}
               className="aspect-[16/10] rounded-[6px]"
+              imgClassName="object-[center_25%]"
             />
           </figure>
         </ImageMaskReveal>
@@ -73,7 +74,7 @@ export function OverlappingPhotoCollage({ photos }: OverlappingPhotoCollageProps
       {/* Detail accent print (bottom left) */}
       <ParallaxImage
         strength={-14}
-        className="relative z-30 -mt-12 sm:-mt-16 ml-4 sm:ml-8 w-[48%] sm:w-[44%]"
+        className="relative z-30 -mt-8 sm:-mt-12 ml-4 sm:ml-8 w-[48%] sm:w-[44%]"
       >
         <ImageMaskReveal delayMs={320}>
           <figure className={`${styles.editorialPrint} ${styles.editorialPrintDetail}`}>

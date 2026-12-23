@@ -19,15 +19,15 @@ interface AboutHeroProps {
 }
 
 const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
-  // Left Column (3 primary across md/lg/xl, generously sized editorial prints)
+  // Left Column (3 primary across md/lg/xl, staggered with zero face/caption overlap)
   {
     id: 'float-01',
     numberLabel: '01',
     side: 'left',
-    positionClass: 'hidden md:block top-[4%] left-[1.5%] lg:left-[2%] xl:left-[2.2%]',
-    widthClass: 'w-[126px] lg:w-[196px] xl:w-[238px] 2xl:w-[280px]',
+    positionClass: 'hidden md:block top-[2.5%] left-[1.5%] lg:left-[2%] xl:left-[2.2%]',
+    widthClass: 'w-[120px] lg:w-[162px] xl:w-[184px] 2xl:w-[218px]',
     aspectClass: 'aspect-[3/4]',
-    rotationDeg: -5,
+    rotationDeg: -4,
     depth: 16,
     floatDurationSec: 7.4,
     floatDelaySec: 0,
@@ -41,8 +41,8 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     id: 'float-02',
     numberLabel: '02',
     side: 'left',
-    positionClass: 'hidden lg:block top-[42%] left-[1.2%] xl:left-[1.8%] 2xl:left-[2.5%]',
-    widthClass: 'w-[184px] xl:w-[225px] 2xl:w-[265px]',
+    positionClass: 'hidden lg:block top-[44%] left-[1.2%] xl:left-[1.8%] 2xl:left-[2.5%]',
+    widthClass: 'w-[168px] xl:w-[196px] 2xl:w-[232px]',
     aspectClass: 'aspect-[4/3]',
     rotationDeg: 4,
     depth: 9,
@@ -58,8 +58,8 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     id: 'float-03',
     numberLabel: '03',
     side: 'left',
-    positionClass: 'hidden md:block bottom-[4%] left-[2%] lg:left-[4%] xl:left-[5%]',
-    widthClass: 'w-[122px] lg:w-[182px] xl:w-[218px] 2xl:w-[258px]',
+    positionClass: 'hidden md:block bottom-[2.5%] left-[2%] lg:left-[3.5%] xl:left-[4%]',
+    widthClass: 'w-[120px] lg:w-[166px] xl:w-[190px] 2xl:w-[228px]',
     aspectClass: 'aspect-[5/4]',
     rotationDeg: -4,
     depth: 14,
@@ -71,15 +71,15 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     defaultCaption: 'Artisan craftsmanship',
     zClass: 'z-10',
   },
-  // Right Column (3 primary across md/lg/xl, generously sized editorial prints)
+  // Right Column (3 primary across md/lg/xl)
   {
     id: 'float-04',
     numberLabel: '04',
     side: 'right',
-    positionClass: 'hidden md:block top-[4%] right-[1.5%] lg:right-[2%] xl:right-[2.2%]',
-    widthClass: 'w-[126px] lg:w-[196px] xl:w-[238px] 2xl:w-[280px]',
+    positionClass: 'hidden md:block top-[2.5%] right-[1.5%] lg:right-[2%] xl:right-[2.2%]',
+    widthClass: 'w-[120px] lg:w-[162px] xl:w-[184px] 2xl:w-[218px]',
     aspectClass: 'aspect-[3/4]',
-    rotationDeg: 5,
+    rotationDeg: 4,
     depth: 18,
     floatDurationSec: 8.0,
     floatDelaySec: -1.4,
@@ -93,10 +93,10 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     id: 'float-05',
     numberLabel: '05',
     side: 'right',
-    positionClass: 'hidden lg:block top-[40%] right-[1.2%] xl:right-[1.8%] 2xl:right-[2.5%]',
-    widthClass: 'w-[174px] xl:w-[215px] 2xl:w-[252px]',
+    positionClass: 'hidden lg:block top-[44%] right-[1.2%] xl:right-[1.8%] 2xl:right-[2.5%]',
+    widthClass: 'w-[164px] xl:w-[186px] 2xl:w-[220px]',
     aspectClass: 'aspect-[4/3]',
-    rotationDeg: -6,
+    rotationDeg: -5,
     depth: 6,
     floatDurationSec: 9.2,
     floatDelaySec: -3.5,
@@ -110,8 +110,8 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     id: 'float-06',
     numberLabel: '06',
     side: 'right',
-    positionClass: 'hidden md:block bottom-[5%] right-[2%] lg:right-[3.5%] xl:right-[4.5%]',
-    widthClass: 'w-[132px] lg:w-[196px] xl:w-[236px] 2xl:w-[276px]',
+    positionClass: 'hidden md:block bottom-[2.5%] right-[2%] lg:right-[3.5%] xl:right-[4%]',
+    widthClass: 'w-[128px] lg:w-[174px] xl:w-[202px] 2xl:w-[240px]',
     aspectClass: 'aspect-[16/10]',
     rotationDeg: 4,
     depth: 12,
@@ -123,13 +123,13 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     defaultCaption: 'Moments of connection',
     zClass: 'z-10',
   },
-  // Secondary Inner Layered Accents (>= 1400px screens)
+  // Secondary Inner Layered Accents (>= 1400px screens, tucked cleanly clear of faces & captions)
   {
     id: 'float-07',
     numberLabel: '07',
     side: 'left',
-    positionClass: `${heroStyles.innerCollagePrint} top-[17%] left-[12%] 2xl:left-[13%]`,
-    widthClass: 'w-[156px] 2xl:w-[178px]',
+    positionClass: `${heroStyles.innerCollagePrint} top-[55%] left-[15.5%] 2xl:left-[16.5%]`,
+    widthClass: 'w-[144px] 2xl:w-[166px]',
     aspectClass: 'aspect-[4/3]',
     rotationDeg: 5,
     depth: 5,
@@ -145,8 +145,8 @@ const DESKTOP_FLOATING_LAYOUT: FloatingPhotoConfig[] = [
     id: 'float-08',
     numberLabel: '08',
     side: 'right',
-    positionClass: `${heroStyles.innerCollagePrint} bottom-[20%] right-[12%] 2xl:right-[13%]`,
-    widthClass: 'w-[156px] 2xl:w-[178px]',
+    positionClass: `${heroStyles.innerCollagePrint} top-[55%] right-[15.5%] 2xl:right-[16.5%]`,
+    widthClass: 'w-[144px] 2xl:w-[166px]',
     aspectClass: 'aspect-[4/3]',
     rotationDeg: -4,
     depth: 7,
@@ -264,8 +264,22 @@ export function AboutHero({ data }: AboutHeroProps) {
 
   const collage = data.collagePhotos || [];
   const effectivePaused = isPaused || !inView || tabHidden;
-  const mobileTopPhotos = collage.slice(0, 2);
-  const mobileBottomPhotos = collage.slice(2, 4);
+  // Prefer naturally landscape/square photos for mobile 4:3 polaroid strips so heads aren't cropped
+  const landscapeForMobile = collage.filter((item) => {
+    const u = item.imageUrl.toLowerCase();
+    return (
+      !u.includes('women-entrepreneurs-trio') &&
+      !u.includes('stage-leadership-address') &&
+      !u.includes('keynote-speaker-stage') &&
+      !u.includes('cohosts-on-stage') &&
+      !u.includes('celebration-cake-vertical') &&
+      !u.includes('memento-portrait-stage') &&
+      !u.includes('audience-candid-portraits')
+    );
+  });
+  const mobilePool = landscapeForMobile.length >= 4 ? landscapeForMobile : collage;
+  const mobileTopPhotos = mobilePool.slice(0, 2);
+  const mobileBottomPhotos = mobilePool.slice(2, 4);
 
   return (
     <section
@@ -336,7 +350,7 @@ export function AboutHero({ data }: AboutHeroProps) {
                   alt={photo.title}
                   priority
                   className="aspect-[4/3] rounded-[4px]"
-                  imgClassName="object-top"
+                  imgClassName="object-center"
                 />
               </Link>
             ))}
@@ -447,7 +461,7 @@ export function AboutHero({ data }: AboutHeroProps) {
                   alt={photo.title}
                   priority
                   className="aspect-[4/3] rounded-[4px]"
-                  imgClassName="object-top"
+                  imgClassName="object-center"
                 />
               </Link>
             ))}

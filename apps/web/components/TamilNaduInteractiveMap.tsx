@@ -174,7 +174,7 @@ export function TamilNaduInteractiveMap({
       {/* Map + Clean Editorial District Story */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left: Interactive Vector Tamil Nadu Map */}
-        <div className="lg:col-span-7 relative rounded-[16px] bg-[#FAFAFA] border border-[#E2E8F0] p-4 sm:p-6 overflow-hidden select-none flex flex-col justify-between min-h-[480px] sm:min-h-[560px]">
+        <div className="lg:col-span-7 relative rounded-[16px] bg-[#FAFAFA] border border-[#E2E8F0] p-3.5 sm:p-6 overflow-hidden select-none flex flex-col justify-between min-h-[380px] sm:min-h-[540px] min-w-0">
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#171717] bg-white px-3 py-1.5 rounded-full border border-[#E2E8F0]">
               {activePanelDistrict.name} · {activePanelDistrict.zone} Zone
@@ -376,7 +376,7 @@ export function TamilNaduInteractiveMap({
         </div>
 
         {/* Right: Warm Human Editorial District Spotlight */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-6 py-1">
+        <div className="lg:col-span-5 flex flex-col justify-between space-y-5 sm:space-y-6 py-1 min-w-0">
           {/* Clean Photograph Header */}
           <div className="relative aspect-[16/9] rounded-[14px] overflow-hidden border border-[#E2E8F0] bg-[#FAFAFA]">
             <img
@@ -395,10 +395,10 @@ export function TamilNaduInteractiveMap({
             </div>
 
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717] tracking-tight leading-none">
+              <h3 className="font-heading text-2xl sm:text-4xl font-bold text-[#171717] tracking-tight leading-none">
                 {activePanelDistrict.name}
               </h3>
-              <span className="font-tamil text-base text-[#64748B]">
+              <span className="font-tamil text-sm sm:text-base text-[#64748B]">
                 {activePanelDistrict.tamilTitle}
               </span>
             </div>

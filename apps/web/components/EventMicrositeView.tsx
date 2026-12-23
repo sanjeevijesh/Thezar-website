@@ -108,9 +108,9 @@ export function EventMicrositeView({
         )}
 
         {/* Event Microsite Hero */}
-        <section className="relative bg-white text-[#171717] border-b border-[#E2E8F0] py-12 sm:py-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+        <section className="relative bg-white text-[#171717] border-b border-[#E2E8F0] py-10 sm:py-16">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5 min-w-0">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#FFFAF0] border border-[#E9B44C]/50 text-[#805A12] text-xs font-semibold uppercase tracking-[0.18em]">
                 THEZAR {event.eventType ? `• ${event.eventType.toUpperCase()}` : 'EVENT'}
                 {district ? ` • ${district.name.toUpperCase()}` : ''}
@@ -174,12 +174,12 @@ export function EventMicrositeView({
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div className="rounded-[16px] overflow-hidden border border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,0,0,0.08)] bg-[#FAFAFA]">
                 <img
                   src={event.desktopBannerUrl || event.coverImageUrl || '/hero-stage.jpg'}
                   alt={event.name}
-                  className="w-full h-72 sm:h-80 object-cover"
+                  className="w-full h-56 sm:h-80 object-cover"
                 />
               </div>
             </div>
@@ -189,9 +189,9 @@ export function EventMicrositeView({
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-8 space-y-10 bg-[#FAFAFA]/60">
           <Breadcrumbs items={[{ label: 'Events', href: '/events' }, { label: event.name }]} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Main Event Content */}
-            <div className="lg:col-span-8 space-y-10">
+            <div className="lg:col-span-8 space-y-8 sm:space-y-10 min-w-0">
               {event.eventDate && (
                 <div className="bg-[#292929] text-white rounded-[12px] p-6 border border-[#E2E8F0]">
                   <CountdownTimer
@@ -434,7 +434,7 @@ export function EventMicrositeView({
             </div>
 
             {/* Sticky Desktop Registration / Ticket Card (4 Cols) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-[16px] p-6 border border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,0,0,0.08)] space-y-5">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-[16px] p-5 sm:p-6 border border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,0,0,0.08)] space-y-5 min-w-0">
               <div className="border-b border-[#F1F5F9] pb-4">
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[#805A12] block">
                   {event.isFree || feeRupees === 0 ? 'Event Admission' : 'Entry / Ticket Pricing'}

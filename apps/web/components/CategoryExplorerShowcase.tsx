@@ -174,8 +174,8 @@ export function CategoryExplorerShowcase({
         {/* Editorial Split-View: Feature Preview + Category Directory */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* LEFT: Clean Unobstructed Feature Preview */}
-          <div className="lg:col-span-5 flex">
-            <article className="relative w-full min-h-[360px] sm:min-h-[420px] lg:min-h-[480px] rounded-[16px] overflow-hidden bg-[#171717] border border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col justify-end">
+          <div className="lg:col-span-5 flex min-w-0">
+            <article className="relative w-full min-h-[300px] sm:min-h-[420px] lg:min-h-[480px] rounded-[16px] overflow-hidden bg-[#171717] border border-[#E2E8F0] shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col justify-end">
               {categories.map((cat, idx) => {
                 const isCurrent = idx === safeIndex;
                 return (
@@ -265,7 +265,7 @@ export function CategoryExplorerShowcase({
 
           {/* RIGHT: Clean 2-Column Category Grid */}
           <div
-            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"
+            className="lg:col-span-7 grid grid-cols-1 min-[440px]:grid-cols-2 gap-2.5 sm:gap-3 min-w-0"
             onMouseLeave={handleHoverLeave}
           >
             {categories.map((cat, idx) => {

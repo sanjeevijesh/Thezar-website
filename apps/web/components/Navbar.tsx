@@ -7,6 +7,7 @@ import {
   Menu,
   X,
   ChevronDown,
+  ChevronRight,
   User,
   LayoutDashboard,
   Ticket,
@@ -136,7 +137,7 @@ export function Navbar({ announcementText }: NavbarProps) {
     return () => {
       active = false;
     };
-  }, [pathname, bannerText]);
+  }, [pathname, announcementText, bannerText]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -173,15 +174,18 @@ export function Navbar({ announcementText }: NavbarProps) {
 
   const isEventsActive = pathname.startsWith('/events');
 
+  const isRouteActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <>
       <div
-        className={`fixed top-0 inset-x-0 z-50 w-full transition-transform duration-300 ease-out no-print ${
+        className={`fixed top-0 inset-x-0 z-50 w-full max-w-full transition-transform duration-300 ease-out no-print ${
           navVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
         {bannerText && (
-          <div className="bg-[#292929] text-white text-[11px] sm:text-xs py-1.5 px-4 text-center border-b border-white/10 truncate">
+          <div className="bg-[#292929] text-white text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 text-center border-b border-white/10 truncate">
             <span className="text-[#E9B44C] font-semibold mr-1.5">THEZAR:</span>
             <span>{bannerText}</span>
           </div>
@@ -192,27 +196,28 @@ export function Navbar({ announcementText }: NavbarProps) {
             scrolled ? 'shadow-[0_4px_16px_rgba(0,0,0,0.06)]' : 'shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
           }`}
         >
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-            <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
-              {/* Left: Official THEZAR Logo */}
+          <div className="w-full px-3.5 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+            <div className="flex items-center justify-between h-16 lg:h-[72px] gap-2 sm:gap-4">
+              {/* Left: Official THEZAR Logo (shrinks cleanly on ultra-narrow phones) */}
               <Link
                 href="/"
-                className="flex items-center gap-3 shrink-0 group focus-visible:outline-[#292929]"
+                className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 lg:flex-initial group focus-visible:outline-[#292929]"
               >
-                <div className="w-10 h-10 rounded-full overflow-hidden border border-[#E2E8F0] bg-white shrink-0 shadow-sm">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#E2E8F0] bg-white shrink-0 shadow-sm">
                   <img
                     src={logoSrc}
                     alt={THEZAR_BRAND.logoAlt}
                     width={40}
                     height={40}
+                    loading="eager"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="leading-tight">
-                  <span className="block font-heading text-lg sm:text-xl font-bold tracking-tight text-[#171717] group-hover:text-[#292929] transition-colors">
+                <div className="min-w-0 leading-tight">
+                  <span className="block font-heading text-base sm:text-xl font-bold tracking-tight text-[#171717] group-hover:text-[#292929] transition-colors truncate">
                     {THEZAR_BRAND.name}
                   </span>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#64748B]">
+                  <span className="hidden min-[340px]:block text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#64748B] truncate">
                     {brandSubtitle}
                   </span>
                 </div>
@@ -285,10 +290,7 @@ export function Navbar({ announcementText }: NavbarProps) {
                     );
                   }
 
-                  const active =
-                    item.href === '/'
-                      ? pathname === '/'
-                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  const active = isRouteActive(item.href);
                   return (
                     <Link
                       key={item.id}
@@ -309,7 +311,7 @@ export function Navbar({ announcementText }: NavbarProps) {
                 })}
               </nav>
 
-              {/* Right: Account & Explore Events CTA */}
+              {/* Right: Desktop Account & Explore Events CTA */}
               <div className="hidden lg:flex items-center gap-3 shrink-0">
                 {user ? (
                   <div className="relative" ref={accountRef}>
@@ -386,11 +388,11 @@ export function Navbar({ announcementText }: NavbarProps) {
                 </Link>
               </div>
 
-              {/* Mobile Controls */}
-              <div className="flex lg:hidden items-center gap-2">
+              {/* Right: Clean Mobile Controls (< lg) */}
+              <div className="flex lg:hidden items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <Link
                   href="/events"
-                  className="px-4 py-2 rounded-full bg-[#292929] text-white text-xs font-semibold inline-flex items-center gap-1"
+                  className="hidden min-[350px]:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#292929] hover:bg-[#171717] text-white text-xs font-semibold transition-colors min-h-[36px] shrink-0"
                 >
                   <span>Events</span>
                   <ArrowRight className="w-3 h-3 text-[#E9B44C]" />
@@ -400,132 +402,217 @@ export function Navbar({ announcementText }: NavbarProps) {
                   onClick={() => setMobileOpen(true)}
                   aria-label="Open navigation menu"
                   aria-expanded={mobileOpen}
-                  className="p-2.5 rounded-[8px] text-[#292929] hover:bg-[#F5F5F5] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-[10px] border border-[#E2E8F0] bg-[#FAFAFA] hover:bg-[#F1F5F9] text-[#171717] flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 >
-                  <Menu className="w-6 h-6" />
+                  <Menu className="w-5 h-5" />
                 </button>
               </div>
             </div>
           </div>
         </header>
+      </div>
 
-        {/* Mobile Off-Canvas Drawer */}
-        {mobileOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-            <div
-              className="fixed inset-0 bg-[#171717]/40 backdrop-blur-[2px]"
-              onClick={() => setMobileOpen(false)}
-            />
-            <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white text-[#171717] shadow-2xl flex flex-col border-l border-[#E2E8F0]">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2E8F0]">
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={logoSrc}
-                    alt={THEZAR_BRAND.logoAlt}
-                    width={36}
-                    height={36}
-                    className="w-9 h-9 rounded-full object-cover border border-[#E2E8F0]"
-                  />
-                  <span className="font-heading text-lg font-bold tracking-tight text-[#171717]">THEZAR</span>
+      {/* Mobile & Tablet Off-Canvas Drawer (outside transformed navbar wrapper so fixed covers full 100dvh) */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-[70] lg:hidden no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          <div
+            className="fixed inset-0 bg-[#171717]/45 backdrop-blur-[2px]"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="fixed inset-y-0 right-0 z-[71] w-[min(88vw,340px)] h-[100dvh] bg-white text-[#171717] shadow-2xl flex flex-col border-l border-[#E2E8F0]">
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-[#E2E8F0] shrink-0">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 min-w-0"
+              >
+                <img
+                  src={logoSrc}
+                  alt={THEZAR_BRAND.logoAlt}
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 rounded-full object-cover border border-[#E2E8F0] shrink-0"
+                />
+                <div className="min-w-0 leading-tight">
+                  <span className="block font-heading text-base font-bold tracking-tight text-[#171717]">
+                    {THEZAR_BRAND.name}
+                  </span>
+                  <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-[#64748B] truncate">
+                    {brandSubtitle}
+                  </span>
                 </div>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-10 h-10 rounded-[10px] border border-[#E2E8F0] bg-[#FAFAFA] hover:bg-[#F1F5F9] text-[#171717] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Signed-In Quick Banner */}
+            {user && (
+              <div className="px-4 py-3 bg-[#FAFAFA] border-b border-[#E2E8F0] shrink-0">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#171717] truncate">{user.fullName}</p>
+                    <p className="text-[11px] text-[#64748B] truncate">{user.email || user.phone}</p>
+                  </div>
+                  <Link
+                    href={user.role === 'PARTICIPANT' ? '/dashboard' : '/admin/dashboard'}
+                    onClick={() => setMobileOpen(false)}
+                    className="px-2.5 py-1.5 rounded-[6px] bg-[#292929] text-white text-[11px] font-semibold shrink-0"
+                  >
+                    Dashboard
+                  </Link>
+                </div>
+                {user.role === 'PARTICIPANT' && (
+                  <div className="grid grid-cols-2 gap-2 mt-2.5">
+                    <Link
+                      href="/dashboard/registrations"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-[6px] bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#292929]"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-[#805A12]" />
+                      <span>Registrations</span>
+                    </Link>
+                    <Link
+                      href="/dashboard/tickets"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-[6px] bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#292929]"
+                    >
+                      <Ticket className="w-3.5 h-3.5 text-[#805A12]" />
+                      <span>My Tickets</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Scrollable Nav Items */}
+            <nav aria-label="Mobile Navigation Links" className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1">
+              {headerItems.map((item) => {
+                if (item.href === '/events') {
+                  return (
+                    <div key={item.id} className="space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => setMobileEventsOpen((p) => !p)}
+                        aria-expanded={mobileEventsOpen}
+                        className={`w-full flex items-center justify-between px-3.5 py-3 rounded-[10px] text-sm transition-colors min-h-[44px] cursor-pointer ${
+                          isEventsActive
+                            ? 'bg-[#FCF1D9]/65 text-[#171717] font-semibold border-l-[3px] border-[#E9B44C]'
+                            : 'font-medium text-[#292929] hover:bg-[#FAFAFA]'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#64748B] transition-transform duration-200 ${
+                            mobileEventsOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {mobileEventsOpen && (
+                        <div className="pl-3 space-y-1 mt-1 border-l-2 border-[#E9B44C]/40 ml-4">
+                          <Link
+                            href="/events"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-3 py-2.5 rounded-[8px] text-sm text-[#805A12] font-semibold hover:bg-[#FFFAF0]"
+                          >
+                            <span>Browse All Events</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                          <Link
+                            href="/districts"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-medium text-[#64748B] hover:bg-[#FAFAFA] hover:text-[#171717]"
+                          >
+                            <span>Discover by District</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                          {featuredEvents.map((evt) => (
+                            <Link
+                              key={evt.id}
+                              href={`/events/${evt.slug}`}
+                              onClick={() => setMobileOpen(false)}
+                              className="block px-3 py-2 rounded-[8px] text-sm text-[#292929] hover:bg-[#FAFAFA] truncate"
+                            >
+                              {evt.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                const active = isRouteActive(item.href);
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    target={item.openInNewTab ? '_blank' : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-[10px] text-sm min-h-[44px] transition-colors ${
+                      active
+                        ? 'bg-[#FCF1D9]/65 text-[#171717] font-semibold border-l-[3px] border-[#E9B44C]'
+                        : 'font-medium text-[#292929] hover:bg-[#FAFAFA]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className={`w-4 h-4 ${active ? 'text-[#805A12]' : 'text-[#CBD5E1]'}`} />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Drawer Footer Actions */}
+            <div
+              className="p-4 border-t border-[#E2E8F0] space-y-2.5 bg-[#FAFAFA] shrink-0"
+              style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+            >
+              {user ? (
                 <button
                   type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="p-2 rounded-[8px] text-[#292929] hover:bg-[#F5F5F5] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                  onClick={handleLogout}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[10px] border border-[#FECACA] bg-white text-[#DC2626] text-xs font-semibold cursor-pointer min-h-[42px]"
                 >
-                  <X className="w-6 h-6" />
+                  <LogOut className="w-4 h-4" />
+                  <span>Sign Out</span>
                 </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto px-4 py-5 space-y-1">
-                {headerItems.map((item) => {
-                  if (item.href === '/events') {
-                    return (
-                      <div key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => setMobileEventsOpen((p) => !p)}
-                          className="w-full flex items-center justify-between px-3.5 py-3 rounded-[8px] text-sm font-medium text-[#292929] hover:bg-[#FAFAFA] min-h-[44px] cursor-pointer"
-                        >
-                          <span>Events</span>
-                          <ChevronDown
-                            className={`w-4 h-4 text-[#64748B] transition-transform ${
-                              mobileEventsOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                        {mobileEventsOpen && (
-                          <div className="pl-4 space-y-1 mt-1 border-l border-[#E2E8F0] ml-3">
-                            <Link href="/events" className="block px-3 py-2.5 rounded-[6px] text-sm text-[#805A12] font-semibold">
-                              All Events
-                            </Link>
-                            {featuredEvents.map((evt) => (
-                              <Link
-                                key={evt.id}
-                                href={`/events/${evt.slug}`}
-                                className="block px-3 py-2 rounded-[6px] text-sm text-[#292929] hover:bg-[#FAFAFA]"
-                              >
-                                {evt.name}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  }
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      className="block px-3.5 py-3 rounded-[8px] text-sm font-medium text-[#292929] hover:bg-[#FAFAFA] min-h-[44px]"
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <div className="p-4 border-t border-[#E2E8F0] space-y-2.5 bg-[#FAFAFA]">
-                {user ? (
-                  <>
-                    <Link
-                      href={user.role === 'PARTICIPANT' ? '/dashboard' : '/admin/dashboard'}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-[8px] border border-[#E2E8F0] bg-white text-[#171717] text-sm font-semibold min-h-[44px]"
-                    >
-                      <LayoutDashboard className="w-4 h-4 text-[#64748B]" />
-                      <span>My Dashboard ({user.fullName})</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="w-full py-2.5 text-xs font-medium text-[#DC2626] hover:underline cursor-pointer"
-                    >
-                      Logout
-                    </button>
-                  </>
-                ) : (
-                  <Link
-                    href="/login"
-                    className="w-full flex items-center justify-center py-3 rounded-[8px] border border-[#E2E8F0] bg-white text-[#171717] text-sm font-semibold min-h-[44px]"
-                  >
-                    Login / Participant Account
-                  </Link>
-                )}
-
+              ) : (
                 <Link
-                  href={navCta.href}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-[8px] bg-[#E9B44C] hover:bg-[#D9A339] text-[#171717] text-sm font-semibold min-h-[44px]"
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[10px] border border-[#E2E8F0] bg-white hover:border-[#292929] text-[#171717] text-sm font-semibold min-h-[44px] transition-colors"
                 >
-                  <span>{navCta.label}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <User className="w-4 h-4 text-[#64748B]" />
+                  <span>Login / Account</span>
                 </Link>
-              </div>
+              )}
+
+              <Link
+                href={navCta.href}
+                onClick={() => setMobileOpen(false)}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-[10px] bg-[#292929] hover:bg-[#171717] text-white text-sm font-semibold min-h-[46px] transition-colors shadow-sm"
+              >
+                <span>{navCta.label}</span>
+                <ArrowRight className="w-4 h-4 text-[#E9B44C]" />
+              </Link>
             </div>
           </div>
-        )}
-      </div>
-      <div className={bannerText ? 'h-24 lg:h-[100px] no-print' : 'h-16 lg:h-[72px] no-print'} aria-hidden="true" />
+        </div>
+      )}
+
+      <div className={bannerText ? 'h-[94px] lg:h-[104px] no-print' : 'h-16 lg:h-[72px] no-print'} aria-hidden="true" />
     </>
   );
 }

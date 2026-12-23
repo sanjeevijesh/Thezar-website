@@ -127,21 +127,21 @@ function getCircularOffset(idx: number, active: number, total: number): number {
 
 function getSlotLayoutClasses(rel: number): string {
   if (rel === -1) {
-    return 'left-[1%] sm:left-[0%] w-[23%] sm:w-[20%] h-[76%] sm:h-[75%] opacity-90 z-10 border border-[#E2E8F0]';
+    return 'left-[2%] sm:left-[0%] w-[21%] sm:w-[20%] h-[74%] sm:h-[75%] opacity-90 z-10 border border-[#E2E8F0]';
   }
   if (rel === 0) {
-    return 'left-[26%] sm:left-[22%] w-[46%] sm:w-[33%] h-[96%] sm:h-[96%] opacity-100 z-30 border-2 border-[#E9B44C] shadow-[0_22px_48px_rgba(23,23,23,0.2)]';
+    return 'left-[26%] sm:left-[22%] w-[48%] sm:w-[33%] h-[94%] sm:h-[96%] opacity-100 z-30 border-2 border-[#E9B44C] shadow-[0_22px_48px_rgba(23,23,23,0.2)]';
   }
   if (rel === 1) {
-    return 'left-[74%] sm:left-[57%] w-[24%] sm:w-[23%] h-[82%] sm:h-[83%] opacity-95 z-20 border border-[#E2E8F0]';
+    return 'left-[77%] sm:left-[57%] w-[21%] sm:w-[23%] h-[80%] sm:h-[83%] opacity-95 z-20 border border-[#E2E8F0]';
   }
   if (rel === 2) {
-    return 'left-[103%] sm:left-[82%] w-[22%] sm:w-[18%] h-[72%] sm:h-[73%] opacity-0 sm:opacity-85 z-10 border border-[#E2E8F0] pointer-events-none sm:pointer-events-auto';
+    return 'left-[104%] sm:left-[82%] w-[20%] sm:w-[18%] h-[72%] sm:h-[73%] opacity-0 sm:opacity-85 z-10 border border-[#E2E8F0] pointer-events-none sm:pointer-events-auto';
   }
   if (rel <= -2) {
-    return 'left-[-28%] sm:left-[-24%] w-[22%] sm:w-[18%] h-[68%] opacity-0 z-0 border border-transparent pointer-events-none';
+    return 'left-[-28%] sm:left-[-24%] w-[20%] sm:w-[18%] h-[68%] opacity-0 z-0 border border-transparent pointer-events-none';
   }
-  return 'left-[105%] sm:left-[104%] w-[22%] sm:w-[18%] h-[68%] opacity-0 z-0 border border-transparent pointer-events-none';
+  return 'left-[106%] sm:left-[104%] w-[20%] sm:w-[18%] h-[68%] opacity-0 z-0 border border-transparent pointer-events-none';
 }
 
 export function HeroBannerCarousel({
@@ -298,16 +298,35 @@ export function HeroBannerCarousel({
   const secondaryLabel = fallbackCms.secondaryButtonText || 'About THEZAR';
   const secondaryHref = fallbackCms.secondaryButtonHref || '/about';
 
+  const heroCtaButtons = (
+    <>
+      <Link
+        href={primaryHref}
+        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#292929] hover:bg-[#171717] text-white text-sm font-semibold min-h-[44px] sm:min-h-[48px] transition-colors shadow-sm whitespace-nowrap"
+      >
+        <span>{primaryLabel}</span>
+        <ArrowRight className="w-4 h-4 text-[#E9B44C]" />
+      </Link>
+
+      <Link
+        href={secondaryHref}
+        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-[#CBD5E1] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#171717] text-sm font-semibold min-h-[44px] sm:min-h-[48px] transition-colors whitespace-nowrap"
+      >
+        <span>{secondaryLabel}</span>
+      </Link>
+    </>
+  );
+
   return (
     <section
       aria-label="THEZAR Events Hero Showcase"
-      className="relative w-full min-h-[calc(100svh-92px)] lg:min-h-[calc(100svh-104px)] flex items-center overflow-hidden bg-gradient-to-b from-white via-[#FAFAFA]/60 to-white text-[#171717] border-b border-[#E2E8F0]"
+      className="relative w-full min-h-0 lg:min-h-[calc(100svh-104px)] flex items-center overflow-x-clip bg-gradient-to-b from-white via-[#FAFAFA]/60 to-white text-[#171717] border-b border-[#E2E8F0]"
     >
       <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 py-7 sm:py-10 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 xl:gap-12 items-center">
           {/* Left Column: Clean Editorial Copy + Pill CTAs */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5 xl:space-y-6 hero-animate">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#805A12] border-l-2 border-[#E9B44C] pl-3">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5 xl:space-y-6 hero-animate min-w-0">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#805A12] border-l-2 border-[#E9B44C] pl-3">
               {badgeLabel}
             </p>
 
@@ -325,27 +344,15 @@ export function HeroBannerCarousel({
               {description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href={primaryHref}
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#292929] hover:bg-[#171717] text-white text-sm font-semibold min-h-[44px] sm:min-h-[48px] transition-colors shadow-sm"
-              >
-                <span>{primaryLabel}</span>
-                <ArrowRight className="w-4 h-4 text-[#E9B44C]" />
-              </Link>
-
-              <Link
-                href={secondaryHref}
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-[#CBD5E1] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#171717] text-sm font-semibold min-h-[44px] sm:min-h-[48px] transition-colors"
-              >
-                <span>{secondaryLabel}</span>
-              </Link>
+            {/* Desktop CTAs (below description) */}
+            <div className="hidden lg:flex flex-wrap items-center gap-3 pt-1">
+              {heroCtaButtons}
             </div>
           </div>
 
           {/* Right Column: Continuous Smooth Sliding Slanted Photo-Strip Carousel */}
           <div
-            className="lg:col-span-7 relative flex flex-col items-center lg:items-end"
+            className="lg:col-span-7 relative flex flex-col items-center lg:items-end min-w-0"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onTouchStart={(e) => {
@@ -443,7 +450,7 @@ export function HeroBannerCarousel({
 
             {/* Bottom-Right Arrow Controls & Pagination Dots */}
             {count > 1 && (
-              <div className="flex items-center gap-2.5 pt-3 pr-2 sm:pr-4">
+              <div className="w-full flex items-center justify-between sm:justify-end gap-2.5 pt-3 px-1 sm:px-0 sm:pr-4">
                 <div className="flex items-center gap-1.5 mr-2">
                   {slides.map((s, idx) => (
                     <button
@@ -459,24 +466,31 @@ export function HeroBannerCarousel({
                     />
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => stepSlide(-1, true)}
-                  aria-label="Previous slide"
-                  className="w-9 h-9 rounded-full border border-[#E2E8F0] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#292929] flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepSlide(1, true)}
-                  aria-label="Next slide"
-                  className="w-9 h-9 rounded-full border border-[#E2E8F0] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#292929] flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => stepSlide(-1, true)}
+                    aria-label="Previous slide"
+                    className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#E2E8F0] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#292929] flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepSlide(1, true)}
+                    aria-label="Next slide"
+                    className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#E2E8F0] bg-white hover:bg-[#FAFAFA] hover:border-[#292929] text-[#292929] flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             )}
+          </div>
+
+          {/* Mobile & Tablet CTAs (placed cleanly directly below Carousel) */}
+          <div className="flex lg:hidden flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            {heroCtaButtons}
           </div>
         </div>
       </div>

@@ -81,10 +81,10 @@ export function Footer({ navItems: initialNav, settings: initialSettings }: Foot
 
   return (
     <footer className="bg-[#292929] text-white border-t border-[#E2E8F0] no-print">
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8 pb-10 sm:pb-12 border-b border-white/10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3.5 group">
               <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E9B44C]/60 bg-white shrink-0">
                 <img src={logo} alt={logoAlt} width={48} height={48} className="w-full h-full object-cover" />
@@ -151,7 +151,7 @@ export function Footer({ navItems: initialNav, settings: initialSettings }: Foot
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3 sm:space-y-4">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#E9B44C]">
               Quick Links
             </h3>
@@ -172,7 +172,7 @@ export function Footer({ navItems: initialNav, settings: initialSettings }: Foot
           </div>
 
           {/* Participant Support */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-1 lg:col-span-3 space-y-3 sm:space-y-4">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#E9B44C]">
               Participant Support
             </h3>
@@ -193,7 +193,7 @@ export function Footer({ navItems: initialNav, settings: initialSettings }: Foot
           </div>
 
           {/* Contact & Legal */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3 space-y-3 sm:space-y-4">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#E9B44C]">
               Official Contact
             </h3>

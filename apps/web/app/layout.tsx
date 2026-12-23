@@ -53,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="w-full max-w-full">
-      <body className="min-h-screen flex flex-col antialiased bg-white text-[#171717] w-full max-w-full">
+    <html lang="en" className="w-full max-w-full overflow-x-clip">
+      <body className="min-h-screen flex flex-col antialiased bg-white text-[#171717] w-full max-w-full overflow-x-clip">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

@@ -65,7 +65,7 @@ export function CmsBlockRenderer({
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-clip">
       {sections.map((section) => {
         const heading = t(section.heading, section.tamilHeading);
         const subheading = t(section.subheading, section.tamilSubheading);
@@ -123,7 +123,7 @@ export function CmsBlockRenderer({
           return (
             <section
               key={section.id}
-              className="py-16 sm:py-20 bg-white text-[#171717] border-b border-[#E2E8F0]"
+              className="py-12 sm:py-16 lg:py-20 bg-white text-[#171717] border-b border-[#E2E8F0]"
             >
               <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -185,7 +185,7 @@ export function CmsBlockRenderer({
           return (
             <section
               key={section.id}
-              className={`py-16 sm:py-20 lg:py-24 ${themeCls} border-b border-[#E2E8F0]`}
+              className={`py-12 sm:py-16 lg:py-24 ${themeCls} border-b border-[#E2E8F0]`}
             >
               <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -311,7 +311,7 @@ export function CmsBlockRenderer({
           return (
             <section
               key={section.id}
-              className="py-16 sm:py-20 lg:py-24 bg-[#1B1B1B] text-white border-y border-white/10"
+              className="py-12 sm:py-16 lg:py-24 bg-[#1B1B1B] text-white border-y border-white/10"
             >
               <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 space-y-10 lg:space-y-12">
                 {/* Editorial Header */}

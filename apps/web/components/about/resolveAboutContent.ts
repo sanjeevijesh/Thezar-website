@@ -212,13 +212,13 @@ export function resolveAboutContent(
   const resolvedStoryDetail = resolveUrlPhoto(storyJson.detailImage, storyDetail, 'story-cms-3');
   const visionPhoto = pickPublishedImage(
     published,
-    ['engaged-audience-session', 'welcome-briefing-stage'],
+    ['honoring-guest-orange-saree', 'memento-presentation-02', 'welcome-briefing-stage'],
     usedBodyIds,
     8
   );
   const missionPhoto = pickPublishedImage(
     published,
-    ['group-portrait-stage', 'achievers-trio-stage'],
+    ['achievers-trio-stage', 'dual-achievers-stage', 'memento-presentation-01'],
     usedBodyIds,
     9
   );
@@ -340,8 +340,8 @@ export function resolveAboutContent(
           imageUrl:
             visionSection?.desktopImageUrl ||
             visionPhoto?.imageUrl ||
-            '/images/events/wib-2026/engaged-audience-session.jpg',
-          imageAlt: visionPhoto?.title || 'Community audience gathered at THEZAR Events',
+            '/images/events/wib-2026/honoring-guest-orange-saree.jpg',
+          imageAlt: visionPhoto?.title || 'Warm guest honoring ceremony at THEZAR Events',
         },
         {
           id: 'mission',
@@ -356,8 +356,8 @@ export function resolveAboutContent(
           imageUrl:
             missionSection?.desktopImageUrl ||
             missionPhoto?.imageUrl ||
-            '/images/events/wib-2026/group-portrait-stage.jpg',
-          imageAlt: missionPhoto?.title || 'Participants celebrating together on the THEZAR stage',
+            '/images/events/wib-2026/achievers-trio-stage.jpg',
+          imageAlt: missionPhoto?.title || 'Achievers celebrating together on the THEZAR stage',
         },
       ],
     },

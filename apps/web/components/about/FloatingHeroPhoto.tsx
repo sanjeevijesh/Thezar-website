@@ -121,7 +121,7 @@ export function FloatingHeroPhoto({
                     alt={shortCaption}
                     priority
                     className={`${config.aspectClass} w-full`}
-                    imgClassName="object-top"
+                    imgClassName="object-[center_24%]"
                   />
                   {/* Editorial number pill top-left */}
                   <span
